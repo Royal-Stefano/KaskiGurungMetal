@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --color-mw-night: #14161A;
+  --color-mw-cloud: #F8F8F5;
+  --color-mw-bone: #ECEDE8;
+  --color-mw-brass: #FFB000;
+  --color-mw-pine: #B86A00;
+  --color-mw-stone: #6A6E72;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #14161A;
+    color: #F8F8F5;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    cursor: default;
+    caret-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a,
+  button,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="range"],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  input:not([type="checkbox"]):not([type="range"]),
+  textarea,
+  [contenteditable="true"] {
+    cursor: text;
+    caret-color: #FFB000;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .font-mono {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFB000;
+    outline-offset: 2px;
+  }
+
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: #ef4444;
+  }
+}
+
+/* Inline Amber Highlight Plate (.mw-amb) */
+.mw-amb {
+  background-color: #FFB000;
+  color: #14161A;
+  padding: 0 0.14em 0.03em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Square Machine Lamp Dot + Ping Effect */
+.mw-lamp {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #FFB000;
+  flex-shrink: 0;
+}
+
+.mw-lamp::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #FFB000;
+  animation: mw-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes mw-ping {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes mw-station-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.mw-station-bar {
+  transform-origin: left center;
+  animation: mw-station-progress 6s linear forwards;
+}
+
+@keyframes mw-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(105%) skewY(2deg);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) skewY(0deg);
+    filter: blur(0);
+  }
+}
+
+.mw-slide-in {
+  animation: mw-slide-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mw-ken-burns {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mw-ken-burns {
+  animation: mw-ken-burns 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mw-bg-zoom-pan {
+  0% {
+    opacity: 0;
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+  12% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1.02) translate3d(1.5%, 1%, 0);
+  }
+}
+
+.mw-bg-zoom-pan {
+  animation: mw-bg-zoom-pan 6.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+/* Diagonal Section Cut Accent */
+.mw-diag-cut {
+  position: relative;
+}
+.mw-diag-cut::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  left: 0;
+  right: 0;
+  height: 29px;
+  background: inherit;
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+
+/* Interactive Card Lift + Amber Glow */
+.mw-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.mw-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 176, 0, 0.65);
+  box-shadow: 0 22px 44px -18px rgba(255, 176, 0, 0.18);
+}
+
+/* Cursor-Tracking Radial Spotlight */
+.mw-spotlight {
+  position: relative;
+}
+.mw-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 176, 0, 0.12),
+    transparent 65%
+  );
+}
+.mw-spotlight:hover::after {
+  opacity: 1;
+}
+
+@keyframes mw-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mw-page-enter {
+  animation: mw-page-enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* CAD Blueprint Preloader Animations */
+@keyframes kgDrawBox {
+  from {
+    stroke-dashoffset: 400;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kgLetterClip {
+  0% {
+    clip-path: inset(100% 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes kgScanline {
+  0% {
+    opacity: 0;
+    bottom: 0%;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    bottom: 100%;
+  }
+}
+
+@keyframes kgGuideBox {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes kgDimFade {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.kg-draw-rect {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: kgDrawBox 0.55s ease-out forwards;
+}
+
+.kg-letter-glyph {
+  clip-path: inset(100% 0 0 0);
+  animation: kgLetterClip 0.48s steps(12, end) var(--d, 0s) forwards;
+}
+
+.kg-letter-scan {
+  opacity: 0;
+  animation: kgScanline 0.48s steps(12, end) var(--d, 0s) forwards;
+}
+
+.kg-letter-box {
+  opacity: 0;
+  animation: kgGuideBox 0.78s ease var(--d, 0s) forwards;
+}
+
+.kg-dim-reveal {
+  opacity: 0;
+  animation: kgDimFade 0.45s ease var(--d, 0s) forwards;
+}
+
+.kg-ruler {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(166, 170, 165, 0.45) 0 1px,
+      transparent 1px 12px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(166, 170, 165, 0.85) 0 1px,
+      transparent 1px 60px
+    );
+  background-size: 100% 4px, 100% 9px;
+  background-position: bottom left;
+  background-repeat: no-repeat;
+}
+
+/* Squared Hairline Border Helpers */
+.mw-hair-dark {
+  border-color: rgba(248, 248, 245, 0.14);
+}
+.mw-hair-light {
+  border-color: rgba(20, 22, 26, 0.14);
+}
+
+/* Millwright Arrow-Plate Button Sweep */
+.mw-plate-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mw-plate-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #FFB000;
+  -webkit-clip-path: inset(0 0 0 100%);
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: clip-path;
+  z-index: -1;
+}
+.mw-plate-btn:hover::before {
+  -webkit-clip-path: inset(0 0 0 0);
+  clip-path: inset(0 0 0 0);
+}
+.mw-plate-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
