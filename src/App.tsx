@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Preloader } from './components/Preloader';
+import { SmoothScroll } from './components/SmoothScroll';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -15,28 +15,11 @@ import { ContactPage } from './pages/ContactPage';
 import { StudioPage } from './pages/StudioPage';
 import { InsightsPage } from './pages/InsightsPage';
 
-function ScrollToTop() {
-  const { pathname, hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) {
-      const target = document.getElementById(hash.slice(1));
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
-
-  return null;
-}
-
 export function App() {
   return (
     <BrowserRouter>
       <Preloader />
-      <ScrollToTop />
+      <SmoothScroll />
       <ScrollProgressBar />
       <div className="flex min-h-screen flex-col bg-[#14161A] text-[#F8F8F5]">
         <Navbar />
