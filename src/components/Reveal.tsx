@@ -38,12 +38,12 @@ export function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${
+      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible
-          ? 'translate-y-0 opacity-100'
+          ? 'translate-y-0 scale-100 opacity-100 blur-0'
           : direction === 'up'
-            ? 'translate-y-7 opacity-0'
-            : 'opacity-0'
+            ? 'translate-y-6 scale-[0.985] opacity-0 blur-[2px]'
+            : 'scale-[0.99] opacity-0'
       } ${className}`}
     >
       {children}

@@ -1250,7 +1250,7 @@ export function HomePage() {
                 key={`img-${activeClient.id}`}
                 src={activeClient.image}
                 alt={activeClient.project}
-                className="mw-slide-in h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:absolute lg:inset-0"
+                className="mw-photo-reveal h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:absolute lg:inset-0"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/65 to-transparent p-5">
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFB000]">
@@ -1264,7 +1264,10 @@ export function HomePage() {
 
             {/* Right: Active Quote + Interactive 2x2 Client Cards */}
             <div className="flex flex-col justify-between gap-5 lg:col-span-7">
-              <div className="relative overflow-hidden rounded-[8px] border border-white/14 bg-[#14161A] p-6 sm:p-8">
+              <div
+                onMouseMove={handleSpotlightMove}
+                className="mw-spotlight relative overflow-hidden rounded-[8px] border border-white/14 bg-[#14161A] p-6 sm:p-8"
+              >
                 {!reviewPaused && (
                   <div
                     key={`prog-${activeClient.id}`}
