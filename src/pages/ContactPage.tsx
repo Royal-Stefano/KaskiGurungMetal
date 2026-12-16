@@ -235,7 +235,7 @@ export function ContactPage() {
           {/* Right: Glossy Workshop Quote Ticket Form */}
           <div
             id="quote-form"
-            className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/90 p-6 shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl sm:p-8 lg:col-span-7"
+            className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/95 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-8 lg:col-span-7"
           >
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
@@ -264,7 +264,7 @@ export function ContactPage() {
                   KG-RFQ
                 </span>
               </div>
-              <span className="rounded-[3px] bg-[#FFB000] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.3)]">
+              <span className="rounded-[3px] bg-[#FFB000] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#14161A]">
                 24H RESPONSE
               </span>
             </div>
@@ -403,7 +403,7 @@ export function ContactPage() {
                           onClick={() => setContactMethod(method)}
                           className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] transition-all ${
                             contactMethod === method
-                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.25)]'
+                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A]'
                               : 'border-white/12 bg-white/[0.03] text-[#F8F8F5]/75 hover:border-white/30 hover:text-white'
                           }`}
                         >
@@ -426,7 +426,7 @@ export function ContactPage() {
                           onClick={() => setUrgency(lvl)}
                           className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] transition-all ${
                             urgency === lvl
-                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.25)]'
+                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A]'
                               : 'border-white/12 bg-white/[0.03] text-[#F8F8F5]/75 hover:border-white/30 hover:text-white'
                           }`}
                         >

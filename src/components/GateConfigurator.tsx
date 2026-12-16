@@ -298,7 +298,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   return (
     <div
       id="configurator"
-      className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/95 text-[#F8F8F5] shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl"
+      className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/95 text-[#F8F8F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
     >
       {/* Top Specular Glass Reflection */}
       <div

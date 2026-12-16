@@ -208,7 +208,7 @@ export function AboutPage() {
               },
             ].map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70}>
-                <div className="mw-card-hover mw-spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-gradient-to-b from-[#171A20] to-[#111318] p-6 shadow-[0_10px_28px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.1)]">
+                <div className="mw-card-hover mw-spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-gradient-to-b from-[#171A20] to-[#111318] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
                   <div
                     className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent transition-all duration-300 group-hover:via-[#FFB000]"
                     aria-hidden="true"
