@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Quote,
+  Star,
+} from 'lucide-react';
 import {
   COMPANY_INFO,
   FAQS,
@@ -206,6 +215,15 @@ export function HomePage() {
   const [activeMachineIdx, setActiveMachineIdx] = useState(0);
   const [activePinIdx, setActivePinIdx] = useState(0);
   const [clientIdx, setClientIdx] = useState(0);
+  const [reviewPaused, setReviewPaused] = useState(false);
+
+  useEffect(() => {
+    if (reviewPaused) return;
+    const reviewTimer = window.setInterval(() => {
+      setClientIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 6500);
+    return () => window.clearInterval(reviewTimer);
+  }, [reviewPaused]);
 
   useEffect(() => {
     if (!autoCycle) return;
@@ -1173,34 +1191,46 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. CLIENT WORDS (.mwrv) — Light Warm Concrete Paper Band */}
-      <section className="border-t border-[#14161A]/14 bg-[#ECEDE8] py-20 text-[#14161A]">
+      {/* 9. CLIENT WORDS — Dark-Obsidian Millwright CAD Dossier Showcase */}
+      <section
+        className="relative border-t border-[#F8F8F5]/14 bg-[#0B0D10] py-20 text-[#F8F8F5]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 20% 25%, rgba(255,176,0,0.06), transparent 55%), linear-gradient(to right, rgba(248,248,245,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,248,245,0.03) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 32px 32px, 32px 32px',
+        }}
+      >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#B86A00]">
-                Customer Reviews
+              <div className="inline-flex items-center gap-2 rounded-[3px] border border-[#FFB000]/30 bg-[#FFB000]/8 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFB000]">
+                <span className="mw-lamp" />
+                <span>Verified Client Dossiers · Pokhara</span>
               </div>
-              <h2 className="mt-2 font-display text-3xl font-semibold sm:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold sm:text-5xl">
                 What our customers say.
               </h2>
             </div>
 
             <div className="flex items-center gap-2 font-mono text-xs">
-              <span>
-                Client 0{clientIdx + 1} / 0{TESTIMONIALS.length}
+              <span className="rounded-[3px] border border-white/12 bg-[#14161A] px-2.5 py-1.5 text-[#F8F8F5]/75">
+                <span className="font-semibold text-[#FFB000]">
+                  0{clientIdx + 1}
+                </span>{' '}
+                / 0{TESTIMONIALS.length}
               </span>
               <button
                 type="button"
                 aria-label="Previous client quote"
                 onClick={() =>
                   setClientIdx(
-                    (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                    (prev) =>
+                      (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
                   )
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#14161A]/20 hover:bg-[#14161A] hover:text-[#F8F8F5] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/16 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
               >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 type="button"
@@ -1208,48 +1238,125 @@ export function HomePage() {
                 onClick={() =>
                   setClientIdx((prev) => (prev + 1) % TESTIMONIALS.length)
                 }
-                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#14161A]/20 hover:bg-[#14161A] hover:text-[#F8F8F5] transition-colors"
+                className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/16 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
               >
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <div className="mt-10 grid items-center gap-8 rounded-[5px] border border-[#14161A]/14 bg-[#F8F8F5] p-6 sm:p-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <img
-                src={PROJECTS[clientIdx % PROJECTS.length].image}
-                alt={activeClient.project}
-                className="aspect-[4/3] w-full rounded-[4px] object-cover"
+          <div
+            onMouseEnter={() => setReviewPaused(true)}
+            onMouseLeave={() => setReviewPaused(false)}
+            className="relative mt-8 overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/95 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:p-10"
+          >
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+              aria-hidden="true"
+            />
+            <span className="pointer-events-none absolute left-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+              ┌
+            </span>
+            <span className="pointer-events-none absolute right-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+              ┐
+            </span>
+            <span className="pointer-events-none absolute bottom-2 left-2.5 font-mono text-[10px] text-[#FFB000]/45">
+              └
+            </span>
+            <span className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[10px] text-[#FFB000]/45">
+              ┘
+            </span>
+
+            {/* Animated Progress Rail */}
+            {!reviewPaused && (
+              <div
+                key={`prog-${activeClient.id}`}
+                className="mw-station-progress pointer-events-none absolute left-0 top-0 h-[2px] bg-[#FFB000]"
+                style={{ animationDuration: '6500ms' }}
+                aria-hidden="true"
               />
-            </div>
-            <div className="lg:col-span-7">
-              <blockquote className="font-display text-2xl font-semibold leading-[1.2] text-[#14161A] sm:text-3xl">
-                “{activeClient.quote}”
-              </blockquote>
-              <div className="mt-6 border-t border-[#14161A]/12 pt-4">
-                <div className="font-display text-base font-bold text-[#14161A]">
-                  {activeClient.name}
-                </div>
-                <div className="font-mono text-xs uppercase tracking-wider text-[#B86A00]">
-                  {activeClient.role} • {activeClient.project}
+            )}
+
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              <div className="group relative overflow-hidden rounded-[6px] border border-white/12 bg-[#14161A] lg:col-span-5">
+                <img
+                  key={`img-${activeClient.id}`}
+                  src={PROJECTS[clientIdx % PROJECTS.length].image}
+                  alt={activeClient.project}
+                  className="mw-slide-in aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#090B0E]/95 via-[#090B0E]/60 to-transparent p-4">
+                  <span className="inline-block rounded-[3px] border border-[#FFB000]/35 bg-[#0D0F13]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#FFB000]">
+                    Commission · {activeClient.project}
+                  </span>
                 </div>
               </div>
-              <div className="mt-6 flex gap-2">
-                {TESTIMONIALS.map((t, idx) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    onClick={() => setClientIdx(idx)}
-                    className={`rounded-[3px] px-2.5 py-1 font-mono text-xs transition-colors ${
-                      idx === clientIdx
-                        ? 'bg-[#FFB000] font-bold text-[#14161A]'
-                        : 'border border-[#14161A]/15 text-[#14161A]/65 hover:border-[#14161A]'
-                    }`}
-                  >
-                    0{idx + 1}
-                  </button>
-                ))}
+
+              <div className="flex flex-col justify-between lg:col-span-7">
+                <div key={`quote-${activeClient.id}`} className="mw-slide-in">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-1" aria-label={`${activeClient.rating} out of 5 stars`}>
+                      {Array.from({ length: activeClient.rating }).map((_, sIdx) => (
+                        <Star
+                          key={sIdx}
+                          className="h-4 w-4 fill-[#FFB000] text-[#FFB000]"
+                          aria-hidden="true"
+                        />
+                      ))}
+                      <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/55">
+                        Verified Build
+                      </span>
+                    </div>
+                    <Quote
+                      className="h-7 w-7 text-[#FFB000]/25"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <blockquote className="mt-5 font-display text-2xl font-semibold leading-[1.24] text-[#F8F8F5] sm:text-3xl">
+                    “{activeClient.quote}”
+                  </blockquote>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+                    <div>
+                      <div className="font-display text-lg font-semibold text-[#F8F8F5]">
+                        {activeClient.name}
+                      </div>
+                      <div className="mt-0.5 font-mono text-xs uppercase tracking-wider text-[#FFB000]">
+                        {activeClient.role}
+                      </div>
+                    </div>
+                    <span className="rounded-[3px] border border-white/10 bg-[#14161A] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F8F8F5]/65">
+                      {reviewPaused ? 'Paused' : 'Auto-Cycling'}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Interactive Client Switcher Rail */}
+                <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  {TESTIMONIALS.map((t, idx) => {
+                    const active = idx === clientIdx;
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setClientIdx(idx)}
+                        className={`rounded-[4px] border px-3 py-2 text-left transition-all ${
+                          active
+                            ? 'border-[#FFB000] bg-[#FFB000]/12 text-[#F8F8F5]'
+                            : 'border-white/10 bg-white/[0.02] text-[#F8F8F5]/55 hover:border-white/25 hover:text-[#F8F8F5]'
+                        }`}
+                      >
+                        <div className="font-mono text-[10px] text-[#FFB000]">
+                          0{idx + 1}
+                        </div>
+                        <div className="mt-0.5 truncate font-display text-xs font-semibold">
+                          {t.name}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
