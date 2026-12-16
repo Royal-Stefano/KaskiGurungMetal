@@ -4,6 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Layers,
+  LayoutGrid,
+  List,
   MapPin,
   RotateCcw,
   Search,
@@ -55,6 +57,7 @@ export function ProjectsPage() {
   const [selectedSector, setSelectedSector] =
     useState<(typeof CLIENT_TYPES)[number]>('All Sectors');
   const [sortBy, setSortBy] = useState<'default' | 'fastest' | 'photos'>('default');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [query, setQuery] = useState('');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
@@ -199,11 +202,16 @@ export function ProjectsPage() {
       {/* Filter & Project Grid */}
       <section className="bg-[#101215] py-16 text-[#F8F8F5]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          {/* Unified Architectural Filter Console */}
-          <div className="rounded-[6px] border border-[#F8F8F5]/14 bg-[#14161A] p-3.5 shadow-lg sm:p-4">
+          {/* Machined-Metal Architectural Filter Console */}
+          <div className="relative overflow-hidden rounded-[6px] border border-[#F8F8F5]/16 bg-gradient-to-b from-[#171A20] to-[#121418] p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] sm:p-4">
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFB000]/55 to-transparent"
+              aria-hidden="true"
+            />
+
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <div
-                className="flex flex-wrap items-center gap-1.5 rounded-[4px] border border-[#F8F8F5]/10 bg-[#101215] p-1 xl:flex-nowrap"
+                className="flex flex-wrap items-center gap-1 rounded-[5px] border border-[#F8F8F5]/10 bg-[#0C0E11] p-1 xl:flex-nowrap"
                 role="group"
                 aria-label="Filter projects by category"
               >
@@ -219,15 +227,21 @@ export function ProjectsPage() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => handleSelectCategory(category)}
-                      className={`whitespace-nowrap rounded-[3px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
+                      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
                         active
-                          ? 'bg-[#FFB000] font-semibold text-[#14161A] shadow-sm'
-                          : 'text-[#F8F8F5]/70 hover:bg-[#F8F8F5]/5 hover:text-[#F8F8F5]'
+                          ? 'bg-[#FFB000] font-semibold text-[#14161A] shadow-[0_0_18px_rgba(255,176,0,0.28)]'
+                          : 'text-[#F8F8F5]/65 hover:bg-[#F8F8F5]/6 hover:text-[#F8F8F5]'
                       }`}
                     >
-                      {category}{' '}
-                      <span className={active ? 'opacity-75' : 'text-[#F8F8F5]/40'}>
-                        ({count < 10 ? `0${count}` : count})
+                      <span>{category}</span>
+                      <span
+                        className={`rounded-[2px] px-1.5 py-0.5 text-[10px] ${
+                          active
+                            ? 'bg-[#14161A]/15 text-[#14161A]'
+                            : 'bg-[#F8F8F5]/6 text-[#F8F8F5]/45'
+                        }`}
+                      >
+                        {count < 10 ? `0${count}` : count}
                       </span>
                     </button>
                   );
@@ -236,7 +250,7 @@ export function ProjectsPage() {
 
               <div className="relative w-full xl:w-72">
                 <Search
-                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#F8F8F5]/45"
+                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#FFB000]/75"
                   aria-hidden="true"
                 />
                 <input
@@ -245,7 +259,7 @@ export function ProjectsPage() {
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search project or material..."
                   aria-label="Search projects"
-                  className="w-full rounded-[4px] border border-[#F8F8F5]/14 bg-[#101215] py-2 pl-9 pr-8 font-mono text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 focus:border-[#FFB000] focus:outline-none"
+                  className="w-full rounded-[5px] border border-[#F8F8F5]/14 bg-[#0C0E11] py-2 pl-9 pr-8 font-mono text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 transition-all focus:border-[#FFB000]/70 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                 />
                 {query && (
                   <button
@@ -260,7 +274,7 @@ export function ProjectsPage() {
               </div>
             </div>
 
-            {/* Secondary Console Row: Sector, Sort & Telemetry */}
+            {/* Secondary Console Row: Sector, Sort, View Switcher & Telemetry */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#F8F8F5]/10 pt-3">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/40">
@@ -280,12 +294,18 @@ export function ProjectsPage() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => setSelectedSector(sector)}
-                        className={`rounded-[3px] border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
+                        className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
                           active
                             ? 'border-[#FFB000]/45 bg-[#FFB000]/12 font-semibold text-[#FFB000]'
-                            : 'border-transparent text-[#F8F8F5]/55 hover:border-[#F8F8F5]/15 hover:text-[#F8F8F5]'
+                            : 'border-[#F8F8F5]/8 bg-[#0C0E11]/60 text-[#F8F8F5]/55 hover:border-[#F8F8F5]/20 hover:text-[#F8F8F5]'
                         }`}
                       >
+                        {active && (
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-[#FFB000] shadow-[0_0_6px_#FFB000]"
+                            aria-hidden="true"
+                          />
+                        )}
                         {sector}
                       </button>
                     );
@@ -293,8 +313,8 @@ export function ProjectsPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex items-center gap-1 rounded-[3px] border border-[#F8F8F5]/10 bg-[#101215] p-0.5 font-mono text-[10px] uppercase">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex items-center gap-0.5 rounded-[4px] border border-[#F8F8F5]/10 bg-[#0C0E11] p-0.5 font-mono text-[10px] uppercase">
                   {(
                     [
                       { id: 'default', label: 'Featured' },
@@ -306,7 +326,7 @@ export function ProjectsPage() {
                       key={opt.id}
                       type="button"
                       onClick={() => setSortBy(opt.id)}
-                      className={`rounded-[2px] px-2 py-1 transition-colors ${
+                      className={`rounded-[2px] px-2.5 py-1 transition-colors ${
                         sortBy === opt.id
                           ? 'bg-[#F8F8F5]/14 font-semibold text-[#FFB000]'
                           : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]'
@@ -315,6 +335,40 @@ export function ProjectsPage() {
                       {opt.label}
                     </button>
                   ))}
+                </div>
+
+                {/* Grid / List View Switcher */}
+                <div
+                  className="flex items-center gap-0.5 rounded-[4px] border border-[#F8F8F5]/10 bg-[#0C0E11] p-0.5"
+                  role="group"
+                  aria-label="Toggle layout view"
+                >
+                  <button
+                    type="button"
+                    aria-label="Grid view"
+                    aria-pressed={viewMode === 'grid'}
+                    onClick={() => setViewMode('grid')}
+                    className={`rounded-[2px] p-1.5 transition-colors ${
+                      viewMode === 'grid'
+                        ? 'bg-[#FFB000] text-[#14161A]'
+                        : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]'
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="List view"
+                    aria-pressed={viewMode === 'list'}
+                    onClick={() => setViewMode('list')}
+                    className={`rounded-[2px] p-1.5 transition-colors ${
+                      viewMode === 'list'
+                        ? 'bg-[#FFB000] text-[#14161A]'
+                        : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]'
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
 
                 {hasActiveFilter && (
@@ -328,8 +382,8 @@ export function ProjectsPage() {
                   </button>
                 )}
 
-                <span className="rounded-[3px] border border-[#F8F8F5]/10 bg-[#101215] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F8F8F5]/65">
-                  <span className="text-[#FFB000]">
+                <span className="rounded-[4px] border border-[#F8F8F5]/10 bg-[#0C0E11] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F8F8F5]/65">
+                  <span className="font-semibold text-[#FFB000]">
                     {String(filtered.length).padStart(2, '0')}
                   </span>{' '}
                   / {String(PROJECTS.length).padStart(2, '0')}
@@ -355,6 +409,80 @@ export function ProjectsPage() {
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Reset Filters</span>
               </button>
+            </div>
+          ) : viewMode === 'list' ? (
+            <div className="mt-10 space-y-4">
+              {filtered.map((project, idx) => (
+                <Reveal key={project.id} delay={idx * 35}>
+                  <article className="mw-card-hover mw-spotlight group flex flex-col overflow-hidden rounded-[6px] border border-[#F8F8F5]/14 bg-[#14161A] sm:flex-row">
+                    <button
+                      type="button"
+                      onClick={() => openProjectModal(project)}
+                      className="relative aspect-[16/10] w-full shrink-0 overflow-hidden text-left sm:aspect-auto sm:w-72"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 rounded-[3px] border border-[#F8F8F5]/15 bg-[#14161A]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F8F8F5]/85 backdrop-blur-sm">
+                        {project.code}
+                      </span>
+                    </button>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                          <span className="text-[#FFB000]">
+                            {project.category} · {project.clientType}
+                          </span>
+                          <span className="text-[#F8F8F5]/55">
+                            {project.dimensions}
+                          </span>
+                        </div>
+                        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#F8F8F5] group-hover:text-[#FFB000] transition-colors">
+                          {project.title}
+                        </h2>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#F8F8F5]/65">
+                          {project.description}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {project.scope.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-[3px] border border-[#F8F8F5]/10 bg-[#101215] px-2 py-0.5 font-mono text-[10px] text-[#F8F8F5]/65"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#F8F8F5]/10 pt-3 font-mono text-xs text-[#F8F8F5]/55">
+                        <div className="flex items-center gap-4">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin
+                              className="h-3.5 w-3.5 text-[#FFB000]"
+                              aria-hidden="true"
+                            />
+                            {project.location}
+                          </span>
+                          <span>{project.duration}</span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => openProjectModal(project)}
+                          className="rounded-[3px] border border-[#FFB000]/40 bg-[#FFB000]/10 px-3 py-1 text-[11px] uppercase tracking-wider text-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+                        >
+                          Open Dossier
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
             </div>
           ) : (
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
