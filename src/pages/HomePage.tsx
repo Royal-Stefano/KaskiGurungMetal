@@ -256,7 +256,11 @@ function BentoProjectCard({
         className="mw-photo-reveal absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/55 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-[#090B0E]/30 transition-colors duration-500 group-hover:bg-[#090B0E]/15"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E]/95 via-[#090B0E]/70 via-40% to-transparent"
         aria-hidden="true"
       />
 
