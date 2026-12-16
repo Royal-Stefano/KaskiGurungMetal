@@ -174,7 +174,7 @@ export function ProjectsPage() {
               / Commissions
             </span>
           </div>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-6xl">
             Engineered across <span className="mw-amb">Pokhara.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">

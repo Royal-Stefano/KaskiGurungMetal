@@ -4,6 +4,7 @@ import { COMPANY_INFO } from '../data/workshopData';
 
 const QUICK_SIZES = ['Small (< 50 sq.ft)', 'Medium (50–150 sq.ft)', 'Commercial (150+ sq.ft)'];
 const QUICK_MATERIALS = ['Mild Steel (IS 2062)', 'Galvanized Iron', 'Wrought Iron', 'SS 304'];
+const QUICK_PRESETS = ['Main Gate', 'Roof Truss', 'SS 304 Railing', 'Spiral Stair'];
 
 export function QuoteCtaBand() {
   const [projectName, setProjectName] = useState('');
@@ -39,16 +40,24 @@ export function QuoteCtaBand() {
           alt="Kaski Gurung workshop floor"
           className="h-full w-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-[#14161A]/85" />
+        <div
+          className="absolute inset-0 bg-[#0D0F13]/88"
+          style={{
+            backgroundImage:
+              'radial-gradient(circle at 75% 50%, rgba(255,176,0,0.08), transparent 55%), linear-gradient(to right, rgba(248,248,245,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,248,245,0.03) 1px, transparent 1px)',
+            backgroundSize: '100% 100%, 28px 28px, 28px 28px',
+          }}
+        />
       </div>
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-14">
         {/* Left Editorial */}
         <div className="lg:col-span-6">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
-            Free Quote
+          <div className="inline-flex items-center gap-2.5 rounded-[3px] border border-[#FFB000]/30 bg-[#FFB000]/8 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFB000]">
+            <span className="mw-lamp" />
+            <span>Workshop Estimate · Pardi-17</span>
           </div>
-          <h2 className="mt-3 font-display text-4xl font-semibold leading-[1.04] tracking-[-0.04em] sm:text-5xl">
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">
             Get your price in <span className="mw-amb">24 hours.</span>
           </h2>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-[#F8F8F5]/70">
@@ -76,12 +85,28 @@ export function QuoteCtaBand() {
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
             aria-hidden="true"
           />
+          {/* CAD Corner Registration Reticles */}
+          <span className="pointer-events-none absolute left-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+            ┌
+          </span>
+          <span className="pointer-events-none absolute right-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+            ┐
+          </span>
+          <span className="pointer-events-none absolute bottom-2 left-2.5 font-mono text-[10px] text-[#FFB000]/45">
+            └
+          </span>
+          <span className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[10px] text-[#FFB000]/45">
+            ┘
+          </span>
 
           <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <span className="mw-lamp" />
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F8F8F5]/80">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F8F8F5]/85">
                 Quick Quote
+              </span>
+              <span className="hidden rounded-[2px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-[#F8F8F5]/45 sm:inline">
+                KG-QT
               </span>
             </div>
             <span className="rounded-[3px] bg-[#FFB000] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.3)]">
@@ -105,6 +130,22 @@ export function QuoteCtaBand() {
                 placeholder="e.g. Main Gate, Balcony Railing, Roof Truss"
                 className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-3.5 py-2.5 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
               />
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {QUICK_PRESETS.map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setProjectName(preset)}
+                    className={`rounded-[3px] border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                      projectName === preset
+                        ? 'border-[#FFB000]/60 bg-[#FFB000]/15 text-[#FFB000]'
+                        : 'border-white/10 bg-white/[0.02] text-[#F8F8F5]/50 hover:border-white/25 hover:text-[#F8F8F5]'
+                    }`}
+                  >
+                    + {preset}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div>
