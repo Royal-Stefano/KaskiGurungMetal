@@ -9,6 +9,7 @@ import {
   ChevronRight,
   Quote,
   Star,
+  X,
 } from 'lucide-react';
 import {
   COMPANY_INFO,
@@ -19,6 +20,7 @@ import {
   SECTORS,
   SERVICES,
   TESTIMONIALS,
+  type ProjectItem,
 } from '../data/workshopData';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
@@ -206,6 +208,105 @@ const INSPECTION_PINS = [
   },
 ];
 
+function BentoProjectCard({
+  project,
+  featured = false,
+  onSelect,
+  onSpotlightMove,
+}: {
+  project: ProjectItem;
+  featured?: boolean;
+  onSelect: (p: ProjectItem) => void;
+  onSpotlightMove: (e: React.MouseEvent<HTMLElement>) => void;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const [photoIdx, setPhotoIdx] = useState(0);
+  const photos = project.gallery.length ? project.gallery : [project.image];
+
+  useEffect(() => {
+    if (!hovered || photos.length <= 1) {
+      setPhotoIdx(0);
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setPhotoIdx((prev) => (prev + 1) % photos.length);
+    }, 1300);
+    return () => window.clearInterval(timer);
+  }, [hovered, photos.length]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(project)}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={onSpotlightMove}
+      className={`mw-card-hover mw-spotlight group relative flex h-full w-full flex-col justify-end overflow-hidden rounded-[8px] border border-white/14 bg-[#14161A] text-left ${
+        featured
+          ? 'min-h-[380px] lg:col-span-6 lg:row-span-2 lg:min-h-[540px]'
+          : 'min-h-[258px] lg:col-span-3'
+      }`}
+    >
+      <img
+        key={photos[photoIdx]}
+        src={photos[photoIdx] ?? project.image}
+        alt={project.title}
+        loading="lazy"
+        decoding="async"
+        className="mw-photo-reveal absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E]/95 via-[#090B0E]/45 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Top Metadata & Hover Gallery Dots */}
+      <div className="relative z-10 mb-auto flex w-full items-center justify-between gap-2 p-4">
+        <span className="rounded-[3px] border border-white/15 bg-[#0D0F13]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F8F8F5]/90 backdrop-blur-sm">
+          {project.code}
+        </span>
+
+        {photos.length > 1 && (
+          <div className="flex items-center gap-1 rounded-[3px] border border-white/12 bg-[#0D0F13]/80 px-2 py-1 backdrop-blur-sm">
+            {photos.map((_, i) => (
+              <span
+                key={i}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  i === photoIdx ? 'w-4 bg-[#FFB000]' : 'w-1.5 bg-white/35'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Bottom Editorial Caption */}
+      <div className="relative z-10 p-5">
+        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[#FFB000]">
+          <span>{project.category}</span>
+          <span className="text-[#F8F8F5]/65">{project.location}</span>
+        </div>
+        <h3
+          className={`mt-1.5 font-display font-semibold text-[#F8F8F5] transition-colors group-hover:text-[#FFB000] ${
+            featured ? 'text-2xl sm:text-3xl' : 'text-lg'
+          }`}
+        >
+          {project.title}
+        </h3>
+        {featured && (
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#F8F8F5]/70">
+            {project.description}
+          </p>
+        )}
+        <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] uppercase tracking-wider text-[#F8F8F5]/55">
+          <span>{project.material}</span>
+          <span className="text-[#FFB000]">{project.duration}</span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
 export function HomePage() {
   const [stationIdx, setStationIdx] = useState(0);
   const [autoCycle, setAutoCycle] = useState(true);
@@ -216,35 +317,21 @@ export function HomePage() {
   const [activePinIdx, setActivePinIdx] = useState(0);
   const [clientIdx, setClientIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
-  const [projectsPaused, setProjectsPaused] = useState(false);
-  const projectsTrackRef = useRef<HTMLDivElement>(null);
-
-  const scrollProjects = (dir: -1 | 1) => {
-    const el = projectsTrackRef.current;
-    if (!el) return;
-    const step = Math.max(320, el.clientWidth * 0.85);
-    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
-      el.scrollTo({ left: 0, behavior: 'smooth' });
-    } else if (dir === -1 && el.scrollLeft <= 20) {
-      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
-    } else {
-      el.scrollBy({ left: dir * step, behavior: 'smooth' });
-    }
-  };
+  const [activeHomeProject, setActiveHomeProject] = useState<ProjectItem | null>(
+    null
+  );
+  const [homePhotoIdx, setHomePhotoIdx] = useState(0);
+  const homeDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (projectsPaused) return;
-    const timer = window.setInterval(() => {
-      const el = projectsTrackRef.current;
-      if (!el) return;
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
-        el.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        el.scrollBy({ left: Math.max(320, el.clientWidth * 0.5), behavior: 'smooth' });
-      }
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [projectsPaused]);
+    const dialog = homeDialogRef.current;
+    if (!dialog) return;
+    if (activeHomeProject) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [activeHomeProject]);
 
   useEffect(() => {
     if (reviewPaused) return;
@@ -954,80 +1041,37 @@ export function HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
                 <span className="mw-lamp" />
-                <span>Projects · {PROJECTS.length} Commissions</span>
+                <span>Featured Commissions · Hover to Preview</span>
               </div>
               <h2 className="mt-2 font-display text-3xl font-semibold sm:text-5xl">
                 Recent work in Pokhara.
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  aria-label="Previous projects"
-                  onClick={() => scrollProjects(-1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next projects"
-                  onClick={() => scrollProjects(1)}
-                  className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </div>
-              <Link
-                to="/projects"
-                className="font-mono text-xs uppercase tracking-[0.12em] text-[#FFB000] hover:text-white"
-              >
-                All {PROJECTS.length} projects →
-              </Link>
-            </div>
+            <Link
+              to="/projects"
+              className="font-mono text-xs uppercase tracking-[0.12em] text-[#FFB000] hover:text-white"
+            >
+              All {PROJECTS.length} projects →
+            </Link>
           </div>
 
-          <div
-            ref={projectsTrackRef}
-            onMouseEnter={() => setProjectsPaused(true)}
-            onMouseLeave={() => setProjectsPaused(false)}
-            className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {PROJECTS.map((p) => (
-              <Link
-                key={p.id}
-                to="/projects"
-                onMouseMove={handleSpotlightMove}
-                className="mw-card-hover mw-spotlight group w-[86%] shrink-0 snap-start overflow-hidden rounded-[6px] border border-[#F8F8F5]/14 bg-[#14161A] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span className="absolute left-3 top-3 rounded-[3px] border border-white/15 bg-[#14161A]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F8F8F5]/90 backdrop-blur-sm">
-                    {p.code}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between font-mono text-[11px] uppercase text-[#FFB000]">
-                    <span>{p.location}</span>
-                    <span className="text-[#F8F8F5]/55">{p.duration}</span>
-                  </div>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-[#F8F8F5] group-hover:text-[#FFB000] transition-colors">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#F8F8F5]/65">
-                    {p.description}
-                  </p>
-                </div>
-              </Link>
-            ))}
+          {/* Asymmetric Bento Grid + Hover Gallery */}
+          <div className="mt-10 grid gap-5 lg:grid-cols-12">
+            {[PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[4], PROJECTS[5]].map(
+              (p, idx) => (
+                <BentoProjectCard
+                  key={p.id}
+                  project={p}
+                  featured={idx === 0}
+                  onSelect={(proj) => {
+                    setHomePhotoIdx(0);
+                    setActiveHomeProject(proj);
+                  }}
+                  onSpotlightMove={handleSpotlightMove}
+                />
+              )
+            )}
           </div>
         </div>
       </section>
@@ -1512,6 +1556,123 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Engineering Dossier Modal from Bento Grid */}
+      <dialog
+        ref={homeDialogRef}
+        onClose={() => setActiveHomeProject(null)}
+        onClick={(e) => {
+          if (e.target === homeDialogRef.current) setActiveHomeProject(null);
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-[6px] border border-white/20 bg-[#14161A] p-0 text-[#F8F8F5] backdrop:bg-black/80"
+      >
+        {activeHomeProject && (() => {
+          const modalPhotos = activeHomeProject.gallery.length
+            ? activeHomeProject.gallery
+            : [activeHomeProject.image];
+          return (
+            <div>
+              <div className="relative bg-[#0E1013]">
+                <img
+                  src={modalPhotos[homePhotoIdx] ?? activeHomeProject.image}
+                  alt={`${activeHomeProject.title} photo ${homePhotoIdx + 1}`}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+                <span className="absolute left-3 top-3 rounded-[3px] border border-white/15 bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FFB000] backdrop-blur-sm">
+                  {activeHomeProject.code} · {activeHomeProject.clientType}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close project details"
+                  onClick={() => setActiveHomeProject(null)}
+                  className="absolute right-3 top-3 rounded-[4px] bg-[#14161A]/85 p-2 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+                {modalPhotos.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous photo"
+                      onClick={() =>
+                        setHomePhotoIdx(
+                          (prev) =>
+                            (prev - 1 + modalPhotos.length) % modalPhotos.length
+                        )
+                      }
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() =>
+                        setHomePhotoIdx((prev) => (prev + 1) % modalPhotos.length)
+                      }
+                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <div className="absolute bottom-3 left-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-xs text-[#FFB000]">
+                      {String(homePhotoIdx + 1).padStart(2, '0')} /{' '}
+                      {String(modalPhotos.length).padStart(2, '0')}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="p-6 sm:p-8">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#FFB000]">
+                  {activeHomeProject.category}
+                </span>
+                <h2 className="mt-1 font-display text-2xl font-semibold">
+                  {activeHomeProject.title}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#F8F8F5]/75">
+                  {activeHomeProject.description}
+                </p>
+                <dl className="mt-5 grid grid-cols-2 gap-4 rounded-[4px] border border-white/14 bg-[#101215] p-4 font-mono text-xs sm:grid-cols-4">
+                  <div>
+                    <dt className="text-[#F8F8F5]/50">Location</dt>
+                    <dd className="mt-1 font-semibold">{activeHomeProject.location}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#F8F8F5]/50">Material</dt>
+                    <dd className="mt-1 font-semibold">{activeHomeProject.material}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#F8F8F5]/50">Finish</dt>
+                    <dd className="mt-1 font-semibold">{activeHomeProject.finish}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-[#F8F8F5]/50">Lead Time</dt>
+                    <dd className="mt-1 font-semibold text-[#FFB000]">
+                      {activeHomeProject.duration}
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-5 flex justify-end gap-3">
+                  <Link
+                    to="/projects"
+                    onClick={() => setActiveHomeProject(null)}
+                    className="rounded-[4px] border border-white/20 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/80 hover:border-[#FFB000] hover:text-[#FFB000]"
+                  >
+                    Browse All Projects
+                  </Link>
+                  <Link
+                    to="/contact"
+                    onClick={() => setActiveHomeProject(null)}
+                    className="rounded-[4px] bg-[#FFB000] px-5 py-2 text-sm font-semibold text-[#14161A] hover:brightness-95"
+                  >
+                    Request Similar Build
+                  </Link>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+      </dialog>
 
       {/* 12. QUOTE CTA BAND (.mwqt) */}
       <QuoteCtaBand />
