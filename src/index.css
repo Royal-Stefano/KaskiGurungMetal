@@ -395,6 +395,26 @@
   transform: scale(0.97);
 }
 
+@keyframes mw-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mw-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mw-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.mw-marquee-wrap:hover .mw-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
