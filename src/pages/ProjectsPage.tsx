@@ -610,11 +610,12 @@ export function ProjectsPage() {
       {/* Engineering Dossier & Multi-Photo Dialog */}
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         onClose={() => setActiveProject(null)}
         onClick={(e) => {
           if (e.target === dialogRef.current) setActiveProject(null);
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-[5px] border border-[#F8F8F5]/20 bg-[#14161A] p-0 text-[#F8F8F5] shadow-2xl backdrop:bg-black/80"
+        className="m-auto max-h-[92svh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-[8px] border border-white/20 bg-[#14161A] p-0 text-[#F8F8F5] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
       >
         {activeProject && (
           <div>
@@ -622,7 +623,7 @@ export function ProjectsPage() {
               <img
                 src={activePhotos[modalPhotoIdx] ?? activeProject.image}
                 alt={`${activeProject.title} photo ${modalPhotoIdx + 1}`}
-                className="aspect-[16/10] w-full object-cover"
+                className="h-56 w-full object-cover sm:h-72 lg:h-80"
               />
               <span className="absolute left-3 top-3 rounded-[3px] border border-[#F8F8F5]/15 bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FFB000] backdrop-blur-sm">
                 {activeProject.code} · {activeProject.clientType}
@@ -647,7 +648,7 @@ export function ProjectsPage() {
                           (prev - 1 + activePhotos.length) % activePhotos.length
                       )
                     }
-                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000]"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -657,7 +658,7 @@ export function ProjectsPage() {
                     onClick={() =>
                       setModalPhotoIdx((prev) => (prev + 1) % activePhotos.length)
                     }
-                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000]"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>

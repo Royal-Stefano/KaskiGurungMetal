@@ -334,6 +334,21 @@ export function HomePage() {
   }, [activeHomeProject]);
 
   useEffect(() => {
+    if (!activeHomeProject) return;
+    const len = activeHomeProject.gallery.length || 1;
+    if (len <= 1) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        setHomePhotoIdx((prev) => (prev + 1) % len);
+      } else if (e.key === 'ArrowLeft') {
+        setHomePhotoIdx((prev) => (prev - 1 + len) % len);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeHomeProject]);
+
+  useEffect(() => {
     if (reviewPaused) return;
     const reviewTimer = window.setTimeout(() => {
       setClientIdx((prev) => (prev + 1) % TESTIMONIALS.length);
@@ -1560,11 +1575,12 @@ export function HomePage() {
       {/* Engineering Dossier Modal from Bento Grid */}
       <dialog
         ref={homeDialogRef}
+        data-lenis-prevent
         onClose={() => setActiveHomeProject(null)}
         onClick={(e) => {
           if (e.target === homeDialogRef.current) setActiveHomeProject(null);
         }}
-        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-[6px] border border-white/20 bg-[#14161A] p-0 text-[#F8F8F5] backdrop:bg-black/80"
+        className="m-auto max-h-[92svh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-[8px] border border-white/20 bg-[#14161A] p-0 text-[#F8F8F5] backdrop:bg-black/80 backdrop:backdrop-blur-sm"
       >
         {activeHomeProject && (() => {
           const modalPhotos = activeHomeProject.gallery.length
@@ -1574,9 +1590,10 @@ export function HomePage() {
             <div>
               <div className="relative bg-[#0E1013]">
                 <img
+                  key={modalPhotos[homePhotoIdx] ?? activeHomeProject.image}
                   src={modalPhotos[homePhotoIdx] ?? activeHomeProject.image}
                   alt={`${activeHomeProject.title} photo ${homePhotoIdx + 1}`}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="mw-photo-reveal h-56 w-full object-cover sm:h-72 lg:h-80"
                 />
                 <span className="absolute left-3 top-3 rounded-[3px] border border-white/15 bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FFB000] backdrop-blur-sm">
                   {activeHomeProject.code} · {activeHomeProject.clientType}
@@ -1585,7 +1602,7 @@ export function HomePage() {
                   type="button"
                   aria-label="Close project details"
                   onClick={() => setActiveHomeProject(null)}
-                  className="absolute right-3 top-3 rounded-[4px] bg-[#14161A]/85 p-2 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+                  className="absolute right-3 top-3 rounded-[4px] bg-[#14161A]/85 p-2 text-[#F8F8F5] transition-colors hover:bg-[#FFB000] hover:text-[#14161A] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000]"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
@@ -1600,7 +1617,7 @@ export function HomePage() {
                             (prev - 1 + modalPhotos.length) % modalPhotos.length
                         )
                       }
-                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] transition-colors hover:bg-[#FFB000] hover:text-[#14161A] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000]"
                     >
                       <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -1610,7 +1627,7 @@ export function HomePage() {
                       onClick={() =>
                         setHomePhotoIdx((prev) => (prev + 1) % modalPhotos.length)
                       }
-                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] transition-colors hover:bg-[#FFB000] hover:text-[#14161A] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000]"
                     >
                       <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -1622,17 +1639,36 @@ export function HomePage() {
                 )}
               </div>
 
-              <div className="p-6 sm:p-8">
+              {modalPhotos.length > 1 && (
+                <div className="flex gap-2 overflow-x-auto border-b border-white/10 bg-[#101215] px-6 py-2.5">
+                  {modalPhotos.map((src, i) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() => setHomePhotoIdx(i)}
+                      className={`h-11 w-16 shrink-0 overflow-hidden rounded-[3px] border-2 transition-all focus:outline-none ${
+                        i === homePhotoIdx
+                          ? 'border-[#FFB000]'
+                          : 'border-transparent opacity-55 hover:opacity-100'
+                      }`}
+                    >
+                      <img src={src} alt="" className="h-full w-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <div className="p-5 sm:p-6">
                 <span className="font-mono text-xs uppercase tracking-wider text-[#FFB000]">
                   {activeHomeProject.category}
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-semibold">
+                <h2 className="mt-1 font-display text-xl font-semibold sm:text-2xl">
                   {activeHomeProject.title}
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#F8F8F5]/75">
+                <p className="mt-2 text-sm leading-relaxed text-[#F8F8F5]/75">
                   {activeHomeProject.description}
                 </p>
-                <dl className="mt-5 grid grid-cols-2 gap-4 rounded-[4px] border border-white/14 bg-[#101215] p-4 font-mono text-xs sm:grid-cols-4">
+                <dl className="mt-4 grid grid-cols-2 gap-3 rounded-[4px] border border-white/14 bg-[#101215] p-3.5 font-mono text-xs sm:grid-cols-4">
                   <div>
                     <dt className="text-[#F8F8F5]/50">Location</dt>
                     <dd className="mt-1 font-semibold">{activeHomeProject.location}</dd>
@@ -1652,7 +1688,7 @@ export function HomePage() {
                     </dd>
                   </div>
                 </dl>
-                <div className="mt-5 flex justify-end gap-3">
+                <div className="mt-4 flex flex-wrap justify-end gap-3">
                   <Link
                     to="/projects"
                     onClick={() => setActiveHomeProject(null)}
