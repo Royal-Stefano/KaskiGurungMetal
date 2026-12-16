@@ -1023,7 +1023,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                 }
                 className={`mt-1.5 flex w-full items-center justify-between gap-3 rounded-[5px] border bg-[#0C0E11] px-3.5 py-2.5 text-left transition-all focus:outline-none ${
                   openMenu === 'style'
-                    ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                    ? 'border-[#FFB000]'
                     : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
                 }`}
               >
@@ -1051,7 +1051,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
               {openMenu === 'style' && (
                 <div
                   role="listbox"
-                  className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                  className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/98 p-1 backdrop-blur-xl"
                 >
                   {STYLES.map((s) => {
                     const active = styleId === s.id;
@@ -1109,7 +1109,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   }
                   className={`mt-1.5 flex w-full items-center justify-between gap-2 rounded-[5px] border bg-[#0C0E11] px-3 py-2.5 text-left transition-all focus:outline-none ${
                     openMenu === 'opening'
-                      ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                      ? 'border-[#FFB000]'
                       : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
                   }`}
                 >
@@ -1134,7 +1134,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                 {openMenu === 'opening' && (
                   <div
                     role="listbox"
-                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/98 p-1 backdrop-blur-xl"
                   >
                     {OPENINGS.map((op) => {
                       const active = openingId === op.id;
@@ -1181,7 +1181,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   }
                   className={`mt-1.5 flex w-full items-center justify-between gap-2 rounded-[5px] border bg-[#0C0E11] px-3 py-2.5 text-left transition-all focus:outline-none ${
                     openMenu === 'finish'
-                      ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                      ? 'border-[#FFB000]'
                       : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
                   }`}
                 >
@@ -1210,7 +1210,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                 {openMenu === 'finish' && (
                   <div
                     role="listbox"
-                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/98 p-1 backdrop-blur-xl"
                   >
                     {FINISHES.map((fin) => {
                       const active = finishId === fin.id;

@@ -13,6 +13,7 @@ import {
 import { COMPANY_INFO, SERVICES } from '../data/workshopData';
 import { QuoteEstimator, type EstimatePayload } from '../components/QuoteEstimator';
 import { Reveal } from '../components/Reveal';
+import { StudioDropdown } from '../components/StudioDropdown';
 
 const CONTACT_METHODS = ['Phone Call', 'WhatsApp', 'Email'] as const;
 const URGENCY_LEVELS = ['Standard Timeline', 'Urgent / Repair'] as const;
@@ -367,24 +368,18 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <label
-                      htmlFor="contact-service"
-                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
-                    >
-                      04 Service Needed
-                    </label>
-                    <select
-                      id="contact-service"
+                    <StudioDropdown
+                      label="04 Service Needed"
                       value={service}
-                      onChange={(e) => setService(e.target.value)}
-                      className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
-                    >
-                      {SERVICES.map((s) => (
-                        <option key={s.slug} value={s.title}>
-                          {s.title}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setService}
+                      options={[
+                        { value: 'Custom Metal Fabrication', label: 'Custom Metal Fabrication' },
+                        ...SERVICES.map((s) => ({
+                          value: s.title,
+                          label: s.title,
+                        })),
+                      ]}
+                    />
                   </div>
                 </div>
 

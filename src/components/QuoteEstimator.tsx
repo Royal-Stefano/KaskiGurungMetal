@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Calculator, CheckCircle2 } from 'lucide-react';
+import { StudioDropdown } from './StudioDropdown';
 
 export interface EstimatePayload {
   serviceType: string;
@@ -185,74 +186,44 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
       <div className="mt-6 grid gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
           <div>
-            <label
-              htmlFor="est-project-type"
-              className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/65"
-            >
-              01 What do you need?
-            </label>
-            <select
-              id="est-project-type"
+            <StudioDropdown
+              label="01 What do you need?"
               value={selectedTypeId}
-              onChange={(e) => handleTypeChange(e.target.value)}
-              className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
-            >
-              {PROJECT_TYPES.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
+              onChange={handleTypeChange}
+              options={PROJECT_TYPES.map((t) => ({
+                value: t.id,
+                label: t.label,
+                badge: t.days,
+              }))}
+            />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="est-material"
-                className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/65"
-              >
-                02 Metal Type
-              </label>
-              <select
-                id="est-material"
-                value={selectedMaterialId}
-                onChange={(e) => {
-                  setSelectedMaterialId(e.target.value);
-                  setApplied(false);
-                }}
-                className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
-              >
-                {MATERIALS.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <StudioDropdown
+              label="02 Metal Type"
+              value={selectedMaterialId}
+              onChange={(val) => {
+                setSelectedMaterialId(val);
+                setApplied(false);
+              }}
+              options={MATERIALS.map((m) => ({
+                value: m.id,
+                label: m.label,
+              }))}
+            />
 
-            <div>
-              <label
-                htmlFor="est-finish"
-                className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/65"
-              >
-                03 Paint / Finish
-              </label>
-              <select
-                id="est-finish"
-                value={selectedFinishId}
-                onChange={(e) => {
-                  setSelectedFinishId(e.target.value);
-                  setApplied(false);
-                }}
-                className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
-              >
-                {FINISHES.map((f) => (
-                  <option key={f.id} value={f.id}>
-                    {f.label}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <StudioDropdown
+              label="03 Paint / Finish"
+              value={selectedFinishId}
+              onChange={(val) => {
+                setSelectedFinishId(val);
+                setApplied(false);
+              }}
+              options={FINISHES.map((f) => ({
+                value: f.id,
+                label: f.label,
+              }))}
+            />
           </div>
 
           <div>
