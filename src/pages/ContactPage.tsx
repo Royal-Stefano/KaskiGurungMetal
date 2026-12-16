@@ -53,7 +53,9 @@ export function ContactPage() {
       est.minNpr > 0
         ? `NPR ${est.minNpr.toLocaleString()} – ${est.maxNpr.toLocaleString()} (${est.estimatedDays})`
         : est.estimatedDays;
-    const summary = `Attached Cost Estimate:\n- Type: ${est.serviceType}\n- Material: ${est.material}\n- Size: ${est.quantity} ${est.unitLabel}\n- Finish: ${est.finish}\n- Estimated Budget: ${budgetText}\n\nAdditional notes: `;
+    const sizeText =
+      est.quantity > 1 ? `${est.quantity} ${est.unitLabel}` : est.unitLabel;
+    const summary = `Attached Cost Estimate:\n- Type: ${est.serviceType}\n- Material: ${est.material}\n- Size: ${sizeText}\n- Finish: ${est.finish}\n- Estimated Budget: ${budgetText}\n\nAdditional notes: `;
     setMessage(summary);
     setSubmitted(false);
     document
@@ -88,7 +90,7 @@ export function ContactPage() {
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-6xl">
             Get your price in <span className="mw-amb">24 hours.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">
@@ -372,13 +374,10 @@ export function ContactPage() {
                       label="04 Service Needed"
                       value={service}
                       onChange={setService}
-                      options={[
-                        { value: 'Custom Metal Fabrication', label: 'Custom Metal Fabrication' },
-                        ...SERVICES.map((s) => ({
-                          value: s.title,
-                          label: s.title,
-                        })),
-                      ]}
+                      options={SERVICES.map((s) => ({
+                        value: s.title,
+                        label: s.title,
+                      }))}
                     />
                   </div>
                 </div>
