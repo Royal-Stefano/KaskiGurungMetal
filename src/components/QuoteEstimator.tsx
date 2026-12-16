@@ -144,7 +144,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
   return (
     <div
       id="estimator"
-      className="relative overflow-hidden rounded-[10px] border border-white/15 bg-[#0D0F13]/85 p-6 text-[#F8F8F5] shadow-[0_32px_90px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl sm:p-8"
+      className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/90 p-6 text-[#F8F8F5] shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl sm:p-8"
     >
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
@@ -328,7 +328,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
           <button
             type="button"
             onClick={handleApply}
-            className="mw-plate-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-3 text-sm font-semibold text-[#14161A] shadow-[0_10px_28px_rgba(255,176,0,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
+            className="mw-plate-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-3 text-sm font-semibold text-[#14161A] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
           >
             {applied ? (
               <>

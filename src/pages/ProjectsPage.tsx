@@ -206,7 +206,7 @@ export function ProjectsPage() {
             {/* Left: Sticky Machined-Metal Filter Sidebar */}
             <aside
               aria-label="Project filters"
-              className="relative w-full shrink-0 overflow-hidden rounded-[6px] border border-[#F8F8F5]/16 bg-gradient-to-b from-[#171A20] to-[#121418] p-5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:sticky lg:top-24 lg:w-72 xl:w-80"
+              className="relative w-full shrink-0 overflow-hidden rounded-[6px] border border-[#F8F8F5]/16 bg-gradient-to-b from-[#171A20] to-[#121418] p-5 shadow-[0_10px_28px_rgba(0,0,0,0.3)] lg:sticky lg:top-24 lg:w-72 xl:w-80"
             >
               <div
                 className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#FFB000]/55 to-transparent"

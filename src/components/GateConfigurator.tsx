@@ -298,7 +298,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   return (
     <div
       id="configurator"
-      className="relative overflow-hidden rounded-[10px] border border-white/15 bg-[#0D0F13]/95 text-[#F8F8F5] shadow-[0_36px_100px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl"
+      className="relative overflow-hidden rounded-[10px] border border-white/14 bg-[#0D0F13]/95 text-[#F8F8F5] shadow-[0_12px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl"
     >
       {/* Top Specular Glass Reflection */}
       <div
@@ -1335,7 +1335,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             <button
               type="button"
               onClick={handleSend}
-              className="mw-plate-btn group mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-2.5 text-sm font-semibold text-[#14161A] shadow-[0_10px_28px_rgba(255,176,0,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
+              className="mw-plate-btn group mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-2.5 text-sm font-semibold text-[#14161A] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]"
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
               <span>Send Blueprint for Quote</span>
