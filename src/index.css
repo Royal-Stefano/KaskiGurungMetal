@@ -152,43 +152,39 @@
 .mw-station-progress {
   width: 100%;
   transform-origin: left center;
-  animation: mw-station-progress 6.5s linear forwards;
+  animation: mw-station-progress 7.5s linear forwards;
   will-change: transform;
 }
 
 @keyframes mw-slide-in {
   0% {
     opacity: 0;
-    transform: translateY(18px);
-    filter: blur(4px);
+    transform: translateY(14px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
 .mw-slide-in {
-  animation: mw-slide-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mw-slide-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
 @keyframes mw-photo-reveal {
   0% {
     opacity: 0;
-    transform: scale(1.045);
-    filter: blur(5px);
+    transform: scale(1.03);
   }
   100% {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
 
 .mw-photo-reveal {
-  animation: mw-photo-reveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mw-photo-reveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   will-change: transform, opacity;
 }
 
@@ -248,9 +244,9 @@
 /* Interactive Card Lift + Crisp Amber Rim */
 .mw-card-hover {
   transition:
-    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s ease,
+    box-shadow 0.55s ease;
 }
 .mw-card-hover:hover {
   transform: translateY(-3px);
@@ -420,7 +416,7 @@
   background-color: #FFB000;
   -webkit-clip-path: inset(0 0 0 100%);
   clip-path: inset(0 0 0 100%);
-  transition: clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: clip-path;
   z-index: -1;
 }

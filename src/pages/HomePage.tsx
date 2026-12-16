@@ -219,11 +219,11 @@ export function HomePage() {
 
   useEffect(() => {
     if (reviewPaused) return;
-    const reviewTimer = window.setInterval(() => {
+    const reviewTimer = window.setTimeout(() => {
       setClientIdx((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 6500);
-    return () => window.clearInterval(reviewTimer);
-  }, [reviewPaused]);
+    }, 7500);
+    return () => window.clearTimeout(reviewTimer);
+  }, [reviewPaused, clientIdx]);
 
   useEffect(() => {
     if (!autoCycle) return;
@@ -1272,7 +1272,7 @@ export function HomePage() {
                   <div
                     key={`prog-${activeClient.id}`}
                     className="mw-station-progress pointer-events-none absolute left-0 top-0 h-[2px] bg-[#FFB000]"
-                    style={{ animationDuration: '6500ms' }}
+                    style={{ animationDuration: '7500ms' }}
                     aria-hidden="true"
                   />
                 )}
