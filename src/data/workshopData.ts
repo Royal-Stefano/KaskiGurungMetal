@@ -15,15 +15,20 @@ export interface ServiceItem {
 
 export interface ProjectItem {
   id: string;
+  code: string;
   title: string;
   category:
     | 'Gates & Fencing'
     | 'Steel Trusses & Canopies'
     | 'Custom Metal Furniture'
     | 'Staircases, Grills & Welding';
+  clientType: 'Hospitality' | 'Residential' | 'Commercial' | 'Industrial';
   location: string;
   material: string;
+  finish: string;
+  dimensions: string;
   duration: string;
+  scope: string[];
   image: string;
   gallery: string[];
   description: string;
@@ -606,11 +611,16 @@ export const SERVICES: ServiceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'proj-1',
+    code: 'KG-01',
     title: 'Bespoke Automotive Lounge & SS Patio',
     category: 'Custom Metal Furniture',
+    clientType: 'Hospitality',
     location: 'Lakeside, Pokhara',
-    material: 'Hand-Formed MS Sheet & SS 304 Railing',
+    material: '16G Cold-Rolled MS Sheet & SS 304',
+    finish: '2K Automotive Crimson & Brushed Stainless',
+    dimensions: '1,850 × 920 × 840 mm',
     duration: '18 Days',
+    scope: ['Hand Sheet Forming', 'TIG & MIG Welding', '2K Automotive Paint', 'SS Balustrade'],
     image: '/images/projects/vintage-car-sofa-red.jpg',
     gallery: [
       '/images/projects/vintage-car-sofa-red.jpg',
@@ -622,11 +632,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-2',
+    code: 'KG-02',
     title: 'Perimeter Security Fence & Spear Finials',
     category: 'Gates & Fencing',
+    clientType: 'Residential',
     location: 'Pokhara Valley',
-    material: 'Mild Steel Lattice, Gold Finials & Canopy',
+    material: 'IS 2062 Mild Steel Box & Flat Bar',
+    finish: 'Zinc-Phosphate Primer & Gold-Tipped Enamel',
+    dimensions: '42 m Perimeter · 2.1 m Height',
     duration: '10 Days',
+    scope: ['Lattice Fabrication', 'Forged Finials', 'Entry Canopy', 'Site Anchoring'],
     image: '/images/projects/compound-fence-finished.jpg',
     gallery: [
       '/images/projects/compound-fence-finished.jpg',
@@ -638,11 +653,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-3',
+    code: 'KG-03',
     title: 'Clear-Span Rooftop Truss & Terrace Canopy',
     category: 'Steel Trusses & Canopies',
+    clientType: 'Commercial',
     location: 'Pokhara, Kaski',
-    material: 'Structural MS Truss & Corrugated Sheeting',
+    material: 'Structural MS Truss & CGI Roofing',
+    finish: 'Red Oxide Anti-Rust & Weatherproof Coat',
+    dimensions: '14.5 m Clear Span · 110 m²',
     duration: '14 Days',
+    scope: ['Load Calculation', 'Truss Assembly', 'Crane/Hoist Erection', 'Perimeter Guardrail'],
     image: '/images/projects/rooftop-terrace-canopy-finished.jpg',
     gallery: [
       '/images/projects/rooftop-terrace-canopy-finished.jpg',
@@ -655,11 +675,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-4',
+    code: 'KG-04',
     title: 'Heritage Black Automotive Lounge Sofa',
     category: 'Custom Metal Furniture',
+    clientType: 'Hospitality',
     location: 'Pokhara',
-    material: 'Formed Steel Shell & Tufted Upholstery',
+    material: 'Formed MS Shell & Chrome Trim',
+    finish: 'Jet Black Gloss Coat & Tufted Leather',
+    dimensions: '1,780 × 880 × 820 mm',
     duration: '16 Days',
+    scope: ['Bodywork Forming', 'Electrical Headlights', 'Chrome Detailing', 'Custom Upholstery'],
     image: '/images/projects/vintage-car-sofa-black.jpg',
     gallery: [
       '/images/projects/vintage-car-sofa-black.jpg',
@@ -670,11 +695,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-5',
+    code: 'KG-05',
     title: 'Four-Story Residential Rooftop Frame',
     category: 'Steel Trusses & Canopies',
+    clientType: 'Residential',
     location: 'Pokhara-17',
-    material: 'Heavy SHS Columns & Pitched Roof Truss',
+    material: 'Heavy SHS Columns & Pitched Truss',
+    finish: 'Epoxy Zinc Primer & Slate Topcoat',
+    dimensions: '12.0 × 9.5 m · 4th Floor Terrace',
     duration: '15 Days',
+    scope: ['Baseplate Anchoring', 'SHS Column Welding', 'Pitched Roof Truss', 'Sheet Cladding'],
     image: '/images/projects/completed-house-rooftop-truss.jpg',
     gallery: [
       '/images/projects/completed-house-rooftop-truss.jpg',
@@ -686,11 +716,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-6',
+    code: 'KG-06',
     title: 'Exterior Steel Spiral Staircase',
     category: 'Staircases, Grills & Welding',
+    clientType: 'Residential',
     location: 'Pokhara',
-    material: 'Rolled MS Stringer & Anti-Slip Treads',
+    material: 'Rolled MS Stringer & Chequered Plate',
+    finish: 'Anti-Corrosion Primer & Charcoal Enamel',
+    dimensions: '1,400 mm Diameter · 3.4 m Rise',
     duration: '9 Days',
+    scope: ['Helical Rolling', 'Anti-Slip Treads', 'Baluster Alignment', 'Slab Anchoring'],
     image: '/images/projects/outdoor-spiral-staircase.jpg',
     gallery: ['/images/projects/outdoor-spiral-staircase.jpg'],
     description:
@@ -698,11 +733,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-7',
+    code: 'KG-07',
     title: 'Driveway Canopy & Custom Entry Gate',
     category: 'Gates & Fencing',
+    clientType: 'Residential',
     location: 'Pokhara',
-    material: 'MS Frame & Translucent Polycarbonate',
+    material: 'MS Rectangular Hollow & Polycarbonate',
+    finish: 'Weather-Shield Coat & Satin Blue',
+    dimensions: '5.2 m Span · 2.4 m Clearance',
     duration: '7 Days',
+    scope: ['Cantilever Framing', 'Polycarbonate Glazing', 'Swing Gate Hinges', 'Latch Hardware'],
     image: '/images/projects/porch-canopy-blue-gate.jpg',
     gallery: ['/images/projects/porch-canopy-blue-gate.jpg'],
     description:
@@ -710,11 +750,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-8',
+    code: 'KG-08',
     title: 'Architectural Steel & Timber Table Frames',
     category: 'Custom Metal Furniture',
+    clientType: 'Hospitality',
     location: 'Pokhara',
-    material: 'Heavy MS Box Section & Matte Black Finish',
+    material: 'Heavy MS Box Section (75×50 mm)',
+    finish: 'Sandblasted Matte Black Powder Coat',
+    dimensions: '2,400 × 1,000 × 760 mm',
     duration: '5 Days',
+    scope: ['Mitred Joint Welding', 'Grind-Flush Seams', 'Leveling Feet', 'Matte Coat'],
     image: '/images/projects/live-edge-table-steel-legs.jpg',
     gallery: [
       '/images/projects/live-edge-table-steel-legs.jpg',
@@ -725,11 +770,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-9',
+    code: 'KG-09',
     title: 'Heavy-Gauge Steel Seating Frames',
     category: 'Custom Metal Furniture',
+    clientType: 'Commercial',
     location: 'Pardi-17, Pokhara',
-    material: 'MS Square Tube & Gloss Black Enamel',
+    material: '2.0 mm MS Square Tube',
+    finish: 'Red Oxide Primer & Gloss Black Enamel',
+    dimensions: 'Modular 1800 mm & 750 mm Units',
     duration: '6 Days',
+    scope: ['Jigged Frame Welding', 'Surface Grinding', 'Primer Sealing', 'Gloss Enamel'],
     image: '/images/projects/steel-bench-gloss-black.jpg',
     gallery: [
       '/images/projects/steel-bench-gloss-black.jpg',
@@ -741,11 +791,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-10',
+    code: 'KG-10',
     title: 'Commercial Collapsible Security Gate',
     category: 'Gates & Fencing',
+    clientType: 'Commercial',
     location: 'Pokhara',
-    material: 'MS Channel & Heavy Riveted Lattice',
+    material: 'MS Channel Tracks & Riveted Lattice',
+    finish: 'Industrial Metallic Grey Enamel',
+    dimensions: '4.6 × 2.8 m Clear Opening',
     duration: '6 Days',
+    scope: ['Top/Bottom Tracks', 'Riveted Scissor Mesh', 'Dual Padlock Hasps', 'Site Fitting'],
     image: '/images/projects/collapsible-accordion-gate.jpg',
     gallery: [
       '/images/projects/collapsible-accordion-gate.jpg',
@@ -756,11 +811,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-11',
+    code: 'KG-11',
     title: 'Structural I-Beam & Baseplate Fabrication',
     category: 'Staircases, Grills & Welding',
+    clientType: 'Industrial',
     location: 'Pardi-17, Pokhara',
-    material: 'IS 2062 I-Beams & Heavy Baseplates',
+    material: 'IS 2062 ISMB I-Beams & 16 mm Plates',
+    finish: 'Structural Mill Scale & Shop Primer',
+    dimensions: 'ISMB 250 · 16 mm Gusset Plates',
     duration: '5 Days',
+    scope: ['Full-Penetration Welds', 'Gusset Stiffeners', 'Bolt-Hole Drilling', 'Squareness Check'],
     image: '/images/projects/structural-ibeam-weld.jpg',
     gallery: [
       '/images/projects/structural-ibeam-weld.jpg',
@@ -772,11 +832,16 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'proj-12',
+    code: 'KG-12',
     title: 'Industrial Mesh Enclosures & Exhaust Flues',
     category: 'Staircases, Grills & Welding',
+    clientType: 'Commercial',
     location: 'Pokhara',
-    material: 'Expanded Mesh, MS Angle & Steel Flue',
+    material: 'Expanded Steel Mesh & 18G Duct Sheet',
+    finish: 'Heat-Resistant Aluminum & Satin Enamel',
+    dimensions: 'Custom Modular Bays & 9 m Flue',
     duration: '4 Days',
+    scope: ['Mesh Frame Welding', 'Lockable Doors', 'Flue Seam Fabrication', 'Roof Guy-Wiring'],
     image: '/images/projects/expanded-mesh-storage-rack.jpg',
     gallery: [
       '/images/projects/expanded-mesh-storage-rack.jpg',

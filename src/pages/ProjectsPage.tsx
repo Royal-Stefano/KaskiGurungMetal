@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, MapPin, Search, X } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  MapPin,
+  RotateCcw,
+  Search,
+  X,
+} from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/workshopData';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
@@ -11,6 +19,14 @@ const CATEGORIES = [
   'Steel Trusses & Canopies',
   'Custom Metal Furniture',
   'Staircases, Grills & Welding',
+] as const;
+
+const CLIENT_TYPES = [
+  'All Sectors',
+  'Residential',
+  'Hospitality',
+  'Commercial',
+  'Industrial',
 ] as const;
 
 export function ProjectsPage() {
@@ -24,6 +40,8 @@ export function ProjectsPage() {
 
   const [selectedCategory, setSelectedCategory] =
     useState<(typeof CATEGORIES)[number]>(validInitial);
+  const [selectedSector, setSelectedSector] =
+    useState<(typeof CLIENT_TYPES)[number]>('All Sectors');
   const [query, setQuery] = useState('');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
@@ -48,6 +66,12 @@ export function ProjectsPage() {
     }
   };
 
+  const resetFilters = () => {
+    handleSelectCategory('All');
+    setSelectedSector('All Sectors');
+    setQuery('');
+  };
+
   const openProjectModal = (project: ProjectItem) => {
     setModalPhotoIdx(0);
     setActiveProject(project);
@@ -58,15 +82,19 @@ export function ProjectsPage() {
     return PROJECTS.filter((p) => {
       const catMatch =
         selectedCategory === 'All' || p.category === selectedCategory;
+      const sectorMatch =
+        selectedSector === 'All Sectors' || p.clientType === selectedSector;
       const searchMatch =
         !q ||
+        p.code.toLowerCase().includes(q) ||
         p.title.toLowerCase().includes(q) ||
         p.location.toLowerCase().includes(q) ||
         p.material.toLowerCase().includes(q) ||
+        p.finish.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q);
-      return catMatch && searchMatch;
+      return catMatch && sectorMatch && searchMatch;
     });
-  }, [selectedCategory, query]);
+  }, [selectedCategory, selectedSector, query]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -84,6 +112,21 @@ export function ProjectsPage() {
       ? [activeProject.image]
       : [];
 
+  useEffect(() => {
+    if (!activeProject || activePhotos.length <= 1) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        setModalPhotoIdx((prev) => (prev + 1) % activePhotos.length);
+      } else if (e.key === 'ArrowLeft') {
+        setModalPhotoIdx(
+          (prev) => (prev - 1 + activePhotos.length) % activePhotos.length
+        );
+      }
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [activeProject, activePhotos.length]);
+
   return (
     <div>
       {/* Millwright Page Hero */}
@@ -95,7 +138,7 @@ export function ProjectsPage() {
               <Link to="/" className="text-[#F8F8F5]/55 hover:text-white">
                 Home
               </Link>{' '}
-              / Projects
+              / Commissions
             </span>
           </div>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
@@ -103,21 +146,22 @@ export function ProjectsPage() {
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">
             Selected residential, hospitality, and structural steel commissions
-            fabricated at our Pardi-17 workshop and installed across the Pokhara Valley.
+            fabricated at our Pardi-17 workshop and installed across the Pokhara
+            Valley.
           </p>
 
           <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
             <div>
-              <span className="text-[#FFB000]">12 Featured Commissions</span> — Residential
-              &amp; Commercial
+              <span className="text-[#FFB000]">12 Featured Commissions</span> —
+              Residential &amp; Commercial
             </div>
             <div>
-              <span className="text-[#FFB000]">4 Core Disciplines</span> — Gates, Trusses,
-              Furniture, Structural
+              <span className="text-[#FFB000]">4 Core Disciplines</span> —
+              Gates, Trusses, Furniture, Structural
             </div>
             <div>
-              <span className="text-[#FFB000]">In-House Fabrication</span> — Pardi-17,
-              Pokhara
+              <span className="text-[#FFB000]">IS 2062 &amp; SS 304</span> —
+              In-House Pardi-17 Fabrication
             </div>
           </div>
         </div>
@@ -156,7 +200,7 @@ export function ProjectsPage() {
               })}
             </div>
 
-            <div className="relative w-full lg:w-72">
+            <div className="relative w-full lg:w-80">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F8F8F5]/45"
                 aria-hidden="true"
@@ -172,63 +216,138 @@ export function ProjectsPage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 50}>
-                <article className="mw-card-hover mw-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-[5px] border border-[#F8F8F5]/14 bg-[#14161A]">
+          {/* Sector Bar & Live Index Count */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#F8F8F5]/10 pb-5">
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Filter by client sector"
+            >
+              {CLIENT_TYPES.map((sector) => {
+                const active = selectedSector === sector;
+                return (
                   <button
+                    key={sector}
                     type="button"
-                    onClick={() => openProjectModal(project)}
-                    className="relative aspect-[4/3] w-full overflow-hidden text-left"
+                    aria-pressed={active}
+                    onClick={() => setSelectedSector(sector)}
+                    className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors ${
+                      active
+                        ? 'bg-[#F8F8F5]/15 text-[#FFB000]'
+                        : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]/85'
+                    }`}
                   >
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute bottom-3 right-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] uppercase text-[#FFB000] backdrop-blur-sm">
-                      {project.gallery.length > 1
-                        ? `${project.gallery.length} Photos · Specs`
-                        : 'View Specs'}
-                    </span>
+                    {sector}
                   </button>
-                  <div className="flex flex-1 flex-col justify-between p-5">
-                    <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#FFB000]">
-                        {project.category}
-                      </span>
-                      <h2 className="mt-1.5 font-display text-xl font-semibold text-[#F8F8F5]">
-                        {project.title}
-                      </h2>
-                      <p className="mt-2 text-xs leading-relaxed text-[#F8F8F5]/65 line-clamp-2 sm:text-sm">
-                        {project.description}
-                      </p>
-                    </div>
-                    <div className="mt-4 flex items-center justify-between border-t border-[#F8F8F5]/12 pt-3 font-mono text-xs text-[#F8F8F5]/55">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-[#FFB000]" aria-hidden="true" />
-                        {project.location}
-                      </span>
-                      <span>{project.duration}</span>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
+                );
+              })}
+            </div>
+
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/50">
+              Showing {String(filtered.length).padStart(2, '0')} of{' '}
+              {String(PROJECTS.length).padStart(2, '0')} Commissions
+            </span>
           </div>
+
+          {filtered.length === 0 ? (
+            <div className="mt-12 rounded-[5px] border border-[#F8F8F5]/14 bg-[#14161A] p-12 text-center">
+              <p className="font-display text-xl font-semibold text-[#F8F8F5]">
+                No matching commissions found.
+              </p>
+              <p className="mt-2 text-sm text-[#F8F8F5]/60">
+                Try clearing your search query or switching discipline and
+                sector filters.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-5 inline-flex items-center gap-2 rounded-[4px] border border-[#FFB000]/50 px-4 py-2 font-mono text-xs uppercase tracking-wider text-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reset Filters</span>
+              </button>
+            </div>
+          ) : (
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((project, idx) => (
+                <Reveal key={project.id} delay={idx * 45}>
+                  <article className="mw-card-hover mw-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-[5px] border border-[#F8F8F5]/14 bg-[#14161A]">
+                    <button
+                      type="button"
+                      onClick={() => openProjectModal(project)}
+                      className="relative aspect-[4/3] w-full overflow-hidden text-left"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute left-3 top-3 rounded-[3px] border border-[#F8F8F5]/15 bg-[#14161A]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F8F8F5]/85 backdrop-blur-sm">
+                        {project.code}
+                      </span>
+                      <span className="absolute bottom-3 right-3 rounded-[3px] bg-[#14161A]/88 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-[#FFB000] backdrop-blur-sm">
+                        {project.gallery.length > 1
+                          ? `${String(project.gallery.length).padStart(2, '0')} Photos · Dossier`
+                          : 'View Dossier'}
+                      </span>
+                    </button>
+
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                          <span className="text-[#FFB000]">
+                            {project.category}
+                          </span>
+                          <span className="text-[#F8F8F5]/45">
+                            {project.clientType}
+                          </span>
+                        </div>
+                        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#F8F8F5] group-hover:text-[#FFB000] transition-colors">
+                          {project.title}
+                        </h2>
+                        <p className="mt-2 text-xs leading-relaxed text-[#F8F8F5]/65 line-clamp-2 sm:text-sm">
+                          {project.description}
+                        </p>
+                        <div className="mt-3 flex items-center gap-1.5 font-mono text-[11px] text-[#F8F8F5]/55">
+                          <Layers
+                            className="h-3.5 w-3.5 shrink-0 text-[#FFB000]/80"
+                            aria-hidden="true"
+                          />
+                          <span className="truncate">{project.material}</span>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-[#F8F8F5]/12 pt-3 font-mono text-xs text-[#F8F8F5]/55">
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin
+                            className="h-3.5 w-3.5 text-[#FFB000]"
+                            aria-hidden="true"
+                          />
+                          {project.location}
+                        </span>
+                        <span className="text-[#F8F8F5]/75">
+                          {project.duration}
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Multi-Photo Project Gallery & Spec Dialog */}
+      {/* Engineering Dossier & Multi-Photo Dialog */}
       <dialog
         ref={dialogRef}
         onClose={() => setActiveProject(null)}
         onClick={(e) => {
           if (e.target === dialogRef.current) setActiveProject(null);
         }}
-        className="m-auto max-w-3xl rounded-[5px] border border-[#F8F8F5]/20 bg-[#14161A] p-0 text-[#F8F8F5] shadow-2xl backdrop:bg-black/80"
+        className="m-auto w-[calc(100%-2rem)] max-w-3xl rounded-[5px] border border-[#F8F8F5]/20 bg-[#14161A] p-0 text-[#F8F8F5] shadow-2xl backdrop:bg-black/80"
       >
         {activeProject && (
           <div>
@@ -238,6 +357,9 @@ export function ProjectsPage() {
                 alt={`${activeProject.title} photo ${modalPhotoIdx + 1}`}
                 className="aspect-[16/10] w-full object-cover"
               />
+              <span className="absolute left-3 top-3 rounded-[3px] border border-[#F8F8F5]/15 bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-[#FFB000] backdrop-blur-sm">
+                {activeProject.code} · {activeProject.clientType}
+              </span>
               <button
                 type="button"
                 aria-label="Close project details"
@@ -258,7 +380,7 @@ export function ProjectsPage() {
                           (prev - 1 + activePhotos.length) % activePhotos.length
                       )
                     }
-                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -268,7 +390,7 @@ export function ProjectsPage() {
                     onClick={() =>
                       setModalPhotoIdx((prev) => (prev + 1) % activePhotos.length)
                     }
-                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A] transition-colors"
                   >
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -314,7 +436,7 @@ export function ProjectsPage() {
                 {activeProject.description}
               </p>
 
-              <dl className="mt-6 grid grid-cols-3 gap-4 rounded-[4px] border border-[#F8F8F5]/14 bg-[#101215] p-4 font-mono text-xs">
+              <dl className="mt-6 grid grid-cols-2 gap-4 rounded-[4px] border border-[#F8F8F5]/14 bg-[#101215] p-4 font-mono text-xs sm:grid-cols-4">
                 <div>
                   <dt className="text-[#F8F8F5]/50">Location</dt>
                   <dd className="mt-1 font-semibold text-[#F8F8F5]">
@@ -322,18 +444,40 @@ export function ProjectsPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#F8F8F5]/50">Material</dt>
+                  <dt className="text-[#F8F8F5]/50">Material Grade</dt>
                   <dd className="mt-1 font-semibold text-[#F8F8F5]">
                     {activeProject.material}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#F8F8F5]/50">Lead Time</dt>
+                  <dt className="text-[#F8F8F5]/50">Surface Finish</dt>
+                  <dd className="mt-1 font-semibold text-[#F8F8F5]">
+                    {activeProject.finish}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[#F8F8F5]/50">Dimensions · Lead</dt>
                   <dd className="mt-1 font-semibold text-[#FFB000]">
-                    {activeProject.duration}
+                    {activeProject.dimensions} ({activeProject.duration})
                   </dd>
                 </div>
               </dl>
+
+              <div className="mt-5">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/50">
+                  Fabrication Scope
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {activeProject.scope.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-[3px] border border-[#F8F8F5]/14 bg-[#101215] px-2.5 py-1 font-mono text-[11px] text-[#F8F8F5]/80"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
 
               <div className="mt-6 flex justify-end">
                 <Link

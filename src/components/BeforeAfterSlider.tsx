@@ -14,30 +14,30 @@ interface ComparisonPair {
 const PAIRS: ComparisonPair[] = [
   {
     id: 'car-sofa',
-    label: 'Vintage Car Sofa',
+    label: 'Automotive Lounge',
     beforeImage: '/images/projects/vintage-car-sofa-frame.jpg',
-    beforeLabel: 'BEFORE • Steel Frame in Shop',
+    beforeLabel: 'RAW STEEL FABRICATION',
     afterImage: '/images/projects/vintage-car-sofa-red.jpg',
-    afterLabel: 'AFTER • Finished Red Car Sofa',
-    caption: 'Hand-formed vintage car-body sofa built from raw steel frame to finished seating.',
+    afterLabel: 'FINISHED COMMISSION',
+    caption: 'Hand-formed vintage automotive lounge fabricated from raw mild-steel chassis to finished showroom upholstery.',
   },
   {
     id: 'compound-fence',
-    label: 'Compound Fence',
+    label: 'Perimeter Security',
     beforeImage: '/images/projects/compound-fence-before.jpg',
-    beforeLabel: 'BEFORE • Raw Fence Frame',
+    beforeLabel: 'PRIMARY STRUCTURAL FRAME',
     afterImage: '/images/projects/compound-fence-finished.jpg',
-    afterLabel: 'AFTER • Finished Gold Spears',
-    caption: 'Residential compound lattice fence, gold-spear finials, and front canopy.',
+    afterLabel: 'COATED & INSTALLED',
+    caption: 'Residential compound lattice fence with gold-tipped spear finials and integrated entry canopy.',
   },
   {
     id: 'rooftop-truss',
     label: 'Rooftop Truss',
     beforeImage: '/images/projects/rooftop-truss-erection-1.jpg',
-    beforeLabel: 'BEFORE • Truss Erection',
+    beforeLabel: 'ON-SITE TRUSS ERECTION',
     afterImage: '/images/projects/rooftop-terrace-canopy-finished.jpg',
-    afterLabel: 'AFTER • Completed Terrace',
-    caption: 'Clear-span rooftop steel structure erected and finished in Pokhara.',
+    afterLabel: 'COMPLETED TERRACE',
+    caption: 'Clear-span structural steel truss erected, sheeted, and weatherproofed for Pokhara monsoon loads.',
   },
 ];
 
@@ -55,7 +55,7 @@ export function BeforeAfterSlider() {
             Before &amp; After
           </span>
           <h2 className="mt-2 font-display text-2xl font-semibold sm:text-3xl">
-            From raw steel to finished gate.
+            Fabrication to Final Installation.
           </h2>
         </div>
 
