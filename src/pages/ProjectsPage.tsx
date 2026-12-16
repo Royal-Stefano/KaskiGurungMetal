@@ -7,6 +7,7 @@ import {
   MapPin,
   RotateCcw,
   Search,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/workshopData';
@@ -53,6 +54,7 @@ export function ProjectsPage() {
     useState<(typeof CATEGORIES)[number]>(validInitial);
   const [selectedSector, setSelectedSector] =
     useState<(typeof CLIENT_TYPES)[number]>('All Sectors');
+  const [sortBy, setSortBy] = useState<'default' | 'fastest' | 'photos'>('default');
   const [query, setQuery] = useState('');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
@@ -80,8 +82,15 @@ export function ProjectsPage() {
   const resetFilters = () => {
     handleSelectCategory('All');
     setSelectedSector('All Sectors');
+    setSortBy('default');
     setQuery('');
   };
+
+  const hasActiveFilter =
+    selectedCategory !== 'All' ||
+    selectedSector !== 'All Sectors' ||
+    sortBy !== 'default' ||
+    query.trim().length > 0;
 
   const openProjectModal = (project: ProjectItem) => {
     setModalPhotoIdx(0);
@@ -90,7 +99,7 @@ export function ProjectsPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PROJECTS.filter((p) => {
+    const list = PROJECTS.filter((p) => {
       const catMatch =
         selectedCategory === 'All' || p.category === selectedCategory;
       const sectorMatch =
@@ -105,7 +114,17 @@ export function ProjectsPage() {
         p.category.toLowerCase().includes(q);
       return catMatch && sectorMatch && searchMatch;
     });
-  }, [selectedCategory, selectedSector, query]);
+
+    if (sortBy === 'fastest') {
+      return [...list].sort(
+        (a, b) => parseInt(a.duration, 10) - parseInt(b.duration, 10)
+      );
+    }
+    if (sortBy === 'photos') {
+      return [...list].sort((a, b) => b.gallery.length - a.gallery.length);
+    }
+    return list;
+  }, [selectedCategory, selectedSector, sortBy, query]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -180,83 +199,143 @@ export function ProjectsPage() {
       {/* Filter & Project Grid */}
       <section className="bg-[#101215] py-16 text-[#F8F8F5]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-            <div
-              className="flex flex-wrap gap-2"
-              role="group"
-              aria-label="Filter projects by category"
-            >
-              {CATEGORIES.map((category) => {
-                const active = selectedCategory === category;
-                const count =
-                  category === 'All'
-                    ? PROJECTS.length
-                    : PROJECTS.filter((p) => p.category === category).length;
-                return (
+          {/* Unified Architectural Filter Console */}
+          <div className="rounded-[6px] border border-[#F8F8F5]/14 bg-[#14161A] p-3.5 shadow-lg sm:p-4">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+              <div
+                className="flex flex-wrap items-center gap-1.5 rounded-[4px] border border-[#F8F8F5]/10 bg-[#101215] p-1 xl:flex-nowrap"
+                role="group"
+                aria-label="Filter projects by category"
+              >
+                {CATEGORIES.map((category) => {
+                  const active = selectedCategory === category;
+                  const count =
+                    category === 'All'
+                      ? PROJECTS.length
+                      : PROJECTS.filter((p) => p.category === category).length;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => handleSelectCategory(category)}
+                      className={`whitespace-nowrap rounded-[3px] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.06em] transition-all focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
+                        active
+                          ? 'bg-[#FFB000] font-semibold text-[#14161A] shadow-sm'
+                          : 'text-[#F8F8F5]/70 hover:bg-[#F8F8F5]/5 hover:text-[#F8F8F5]'
+                      }`}
+                    >
+                      {category}{' '}
+                      <span className={active ? 'opacity-75' : 'text-[#F8F8F5]/40'}>
+                        ({count < 10 ? `0${count}` : count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative w-full xl:w-72">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#F8F8F5]/45"
+                  aria-hidden="true"
+                />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search project or material..."
+                  aria-label="Search projects"
+                  className="w-full rounded-[4px] border border-[#F8F8F5]/14 bg-[#101215] py-2 pl-9 pr-8 font-mono text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 focus:border-[#FFB000] focus:outline-none"
+                />
+                {query && (
                   <button
-                    key={category}
                     type="button"
-                    aria-pressed={active}
-                    onClick={() => handleSelectCategory(category)}
-                    className={`rounded-[3px] border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.06em] transition-colors ${
-                      active
-                        ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A]'
-                        : 'border-[#F8F8F5]/20 text-[#F8F8F5]/80 hover:border-[#F8F8F5]/50'
-                    }`}
+                    aria-label="Clear search"
+                    onClick={() => setQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#F8F8F5]/45 hover:text-[#FFB000]"
                   >
-                    {category} ({count < 10 ? `0${count}` : count})
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
-                );
-              })}
+                )}
+              </div>
             </div>
 
-            <div className="relative w-full lg:w-80">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#F8F8F5]/45"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by project, material, or location..."
-                aria-label="Search projects"
-                className="w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] py-2 pl-9 pr-3 text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 focus:border-[#FFB000] focus:outline-none"
-              />
-            </div>
-          </div>
+            {/* Secondary Console Row: Sector, Sort & Telemetry */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[#F8F8F5]/10 pt-3">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/40">
+                  <SlidersHorizontal className="h-3 w-3 text-[#FFB000]" aria-hidden="true" />
+                  Sector
+                </span>
+                <div
+                  className="flex flex-wrap items-center gap-1"
+                  role="group"
+                  aria-label="Filter by client sector"
+                >
+                  {CLIENT_TYPES.map((sector) => {
+                    const active = selectedSector === sector;
+                    return (
+                      <button
+                        key={sector}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setSelectedSector(sector)}
+                        className={`rounded-[3px] border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-[#FFB000] ${
+                          active
+                            ? 'border-[#FFB000]/45 bg-[#FFB000]/12 font-semibold text-[#FFB000]'
+                            : 'border-transparent text-[#F8F8F5]/55 hover:border-[#F8F8F5]/15 hover:text-[#F8F8F5]'
+                        }`}
+                      >
+                        {sector}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-          {/* Sector Bar & Live Index Count */}
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-[#F8F8F5]/10 pb-5">
-            <div
-              className="flex flex-wrap items-center gap-1.5"
-              role="group"
-              aria-label="Filter by client sector"
-            >
-              {CLIENT_TYPES.map((sector) => {
-                const active = selectedSector === sector;
-                return (
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex items-center gap-1 rounded-[3px] border border-[#F8F8F5]/10 bg-[#101215] p-0.5 font-mono text-[10px] uppercase">
+                  {(
+                    [
+                      { id: 'default', label: 'Featured' },
+                      { id: 'fastest', label: 'Fastest' },
+                      { id: 'photos', label: 'Most Photos' },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setSortBy(opt.id)}
+                      className={`rounded-[2px] px-2 py-1 transition-colors ${
+                        sortBy === opt.id
+                          ? 'bg-[#F8F8F5]/14 font-semibold text-[#FFB000]'
+                          : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                {hasActiveFilter && (
                   <button
-                    key={sector}
                     type="button"
-                    aria-pressed={active}
-                    onClick={() => setSelectedSector(sector)}
-                    className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider transition-colors ${
-                      active
-                        ? 'bg-[#F8F8F5]/15 text-[#FFB000]'
-                        : 'text-[#F8F8F5]/50 hover:text-[#F8F8F5]/85'
-                    }`}
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[#FFB000] hover:underline"
                   >
-                    {sector}
+                    <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                    Reset
                   </button>
-                );
-              })}
-            </div>
+                )}
 
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/50">
-              Showing {String(filtered.length).padStart(2, '0')} of{' '}
-              {String(PROJECTS.length).padStart(2, '0')} Commissions
-            </span>
+                <span className="rounded-[3px] border border-[#F8F8F5]/10 bg-[#101215] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#F8F8F5]/65">
+                  <span className="text-[#FFB000]">
+                    {String(filtered.length).padStart(2, '0')}
+                  </span>{' '}
+                  / {String(PROJECTS.length).padStart(2, '0')}
+                </span>
+              </div>
+            </div>
           </div>
 
           {filtered.length === 0 ? (
