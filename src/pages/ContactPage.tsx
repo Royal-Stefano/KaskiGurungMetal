@@ -232,12 +232,44 @@ export function ContactPage() {
             </div>
           </div>
 
-          {/* Right: Interactive Inquiry Form */}
+          {/* Right: Glossy Workshop Quote Ticket Form */}
           <div
             id="quote-form"
-            className="rounded-[5px] border border-[#F8F8F5]/14 bg-[#101215] p-6 sm:p-8 lg:col-span-7"
+            className="relative overflow-hidden rounded-[10px] border border-white/15 bg-[#0D0F13]/85 p-6 shadow-[0_32px_90px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl sm:p-8 lg:col-span-7"
           >
-            <h2 className="font-display text-2xl font-semibold">
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+              aria-hidden="true"
+            />
+            <span className="pointer-events-none absolute left-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+              ┌
+            </span>
+            <span className="pointer-events-none absolute right-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+              ┐
+            </span>
+            <span className="pointer-events-none absolute bottom-2 left-2.5 font-mono text-[10px] text-[#FFB000]/45">
+              └
+            </span>
+            <span className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[10px] text-[#FFB000]/45">
+              ┘
+            </span>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div className="flex items-center gap-2.5">
+                <span className="mw-lamp" />
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F8F8F5]/85">
+                  Workshop Quote Ticket
+                </span>
+                <span className="hidden rounded-[2px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-[#F8F8F5]/45 sm:inline">
+                  KG-RFQ
+                </span>
+              </div>
+              <span className="rounded-[3px] bg-[#FFB000] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.3)]">
+                24H RESPONSE
+              </span>
+            </div>
+
+            <h2 className="mt-5 font-display text-2xl font-semibold">
               Send Project Details
             </h2>
             <p className="mt-1 text-sm text-[#F8F8F5]/65">
@@ -279,9 +311,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                     >
-                      Full Name <span className="text-[#FFB000]">*</span>
+                      01 Full Name <span className="text-[#FFB000]">*</span>
                     </label>
                     <input
                       id="contact-name"
@@ -291,16 +323,16 @@ export function ContactPage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. Ramesh Thapa"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 focus:border-[#FFB000] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                     >
-                      Phone / WhatsApp <span className="text-[#FFB000]">*</span>
+                      02 Phone / WhatsApp <span className="text-[#FFB000]">*</span>
                     </label>
                     <input
                       id="contact-phone"
@@ -310,7 +342,7 @@ export function ContactPage() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+977-98XXXXXXXX"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 focus:border-[#FFB000] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -319,9 +351,9 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                     >
-                      Email Address
+                      03 Email Address
                     </label>
                     <input
                       id="contact-email"
@@ -330,22 +362,22 @@ export function ContactPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 focus:border-[#FFB000] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                      className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                     >
-                      Service Needed
+                      04 Service Needed
                     </label>
                     <select
                       id="contact-service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] focus:border-[#FFB000] focus:outline-none"
+                      className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                     >
                       {SERVICES.map((s) => (
                         <option key={s.slug} value={s.title}>
@@ -359,8 +391,8 @@ export function ContactPage() {
                 {/* Preferred Reply Method & Urgency Chips */}
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
-                    <span className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70">
-                      Reply Via
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65">
+                      05 Reply Via
                     </span>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {CONTACT_METHODS.map((method) => (
@@ -369,10 +401,10 @@ export function ContactPage() {
                           type="button"
                           aria-pressed={contactMethod === method}
                           onClick={() => setContactMethod(method)}
-                          className={`rounded-[3px] border px-3 py-1.5 font-mono text-xs transition-colors ${
+                          className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] transition-all ${
                             contactMethod === method
-                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A]'
-                              : 'border-[#F8F8F5]/20 text-[#F8F8F5]/75 hover:border-[#F8F8F5]/45'
+                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.25)]'
+                              : 'border-white/12 bg-white/[0.03] text-[#F8F8F5]/75 hover:border-white/30 hover:text-white'
                           }`}
                         >
                           {method}
@@ -382,8 +414,8 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <span className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70">
-                      Priority
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65">
+                      06 Priority
                     </span>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {URGENCY_LEVELS.map((lvl) => (
@@ -392,10 +424,10 @@ export function ContactPage() {
                           type="button"
                           aria-pressed={urgency === lvl}
                           onClick={() => setUrgency(lvl)}
-                          className={`rounded-[3px] border px-3 py-1.5 font-mono text-xs transition-colors ${
+                          className={`rounded-[4px] border px-3 py-1.5 font-mono text-[11px] transition-all ${
                             urgency === lvl
-                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A]'
-                              : 'border-[#F8F8F5]/20 text-[#F8F8F5]/75 hover:border-[#F8F8F5]/45'
+                              ? 'border-[#FFB000] bg-[#FFB000] font-semibold text-[#14161A] shadow-[0_0_16px_rgba(255,176,0,0.25)]'
+                              : 'border-white/12 bg-white/[0.03] text-[#F8F8F5]/75 hover:border-white/30 hover:text-white'
                           }`}
                         >
                           {lvl}
@@ -408,9 +440,9 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-area"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                    className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                   >
-                    Site Location in Pokhara
+                    07 Site Location in Pokhara
                   </label>
                   <input
                     id="contact-area"
@@ -418,16 +450,16 @@ export function ContactPage() {
                     value={area}
                     onChange={(e) => setArea(e.target.value)}
                     placeholder="e.g. Lakeside, New Road, Birauta, Lekhnath"
-                    className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 focus:border-[#FFB000] focus:outline-none"
+                    className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/70"
+                    className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[#F8F8F5]/65"
                   >
-                    Project Details &amp; Size
+                    08 Project Details &amp; Size
                   </label>
                   <textarea
                     id="contact-message"
@@ -435,7 +467,7 @@ export function ContactPage() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Describe your gate, grill, railing, or roof truss requirements..."
-                    className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 focus:border-[#FFB000] focus:outline-none"
+                    className="mt-1.5 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] placeholder:text-[#F8F8F5]/35 shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
                   />
                 </div>
 
@@ -456,7 +488,7 @@ export function ContactPage() {
 
                 <button
                   type="submit"
-                  className="mw-plate-btn group inline-flex w-full items-center justify-center gap-2 rounded-[5px] bg-[#F8F8F5] px-6 py-3.5 text-sm font-semibold text-[#14161A]"
+                  className="mw-plate-btn group inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-6 py-3.5 text-sm font-semibold text-[#14161A] shadow-[0_10px_28px_rgba(255,176,0,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Send Quote Request</span>

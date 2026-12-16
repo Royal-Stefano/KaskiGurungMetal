@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Calculator, CheckCircle2 } from 'lucide-react';
+import { Calculator, CheckCircle2 } from 'lucide-react';
 
 export interface EstimatePayload {
   serviceType: string;
@@ -144,9 +144,26 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
   return (
     <div
       id="estimator"
-      className="rounded-[5px] border border-[#F8F8F5]/16 bg-[#14161A] p-6 text-[#F8F8F5] shadow-2xl sm:p-8"
+      className="relative overflow-hidden rounded-[10px] border border-white/15 bg-[#0D0F13]/85 p-6 text-[#F8F8F5] shadow-[0_32px_90px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl sm:p-8"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F8F8F5]/12 pb-5">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        aria-hidden="true"
+      />
+      <span className="pointer-events-none absolute left-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+        ┌
+      </span>
+      <span className="pointer-events-none absolute right-2.5 top-2 font-mono text-[10px] text-[#FFB000]/45">
+        ┐
+      </span>
+      <span className="pointer-events-none absolute bottom-2 left-2.5 font-mono text-[10px] text-[#FFB000]/45">
+        └
+      </span>
+      <span className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[10px] text-[#FFB000]/45">
+        ┘
+      </span>
+
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div className="flex items-center gap-3.5">
           <div className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#FFB000]/40 bg-[#FFB000]/10 text-[#FFB000]">
             <Calculator className="h-5 w-5" aria-hidden="true" />
@@ -178,7 +195,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
               id="est-project-type"
               value={selectedTypeId}
               onChange={(e) => handleTypeChange(e.target.value)}
-              className="mt-2 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#101215] px-4 py-3 text-sm text-[#F8F8F5] focus:border-[#FFB000] focus:outline-none"
+              className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
             >
               {PROJECT_TYPES.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -203,7 +220,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
                   setSelectedMaterialId(e.target.value);
                   setApplied(false);
                 }}
-                className="mt-2 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#101215] px-4 py-3 text-sm text-[#F8F8F5] focus:border-[#FFB000] focus:outline-none"
+                className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
               >
                 {MATERIALS.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -227,7 +244,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
                   setSelectedFinishId(e.target.value);
                   setApplied(false);
                 }}
-                className="mt-2 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#101215] px-4 py-3 text-sm text-[#F8F8F5] focus:border-[#FFB000] focus:outline-none"
+                className="mt-2 w-full rounded-[5px] border border-white/14 bg-[#090B0E]/90 px-4 py-3 text-sm text-[#F8F8F5] shadow-inner transition-all focus:border-[#FFB000]/75 focus:shadow-[0_0_16px_rgba(255,176,0,0.12)] focus:outline-none"
               >
                 {FINISHES.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -260,7 +277,10 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
                 setQuantity(Number(e.target.value));
                 setApplied(false);
               }}
-              className="mt-3 w-full accent-[#FFB000]"
+              style={{
+                background: `linear-gradient(to right, #FFB000 ${((quantity - projectType.minQty) / Math.max(1, projectType.maxQty - projectType.minQty)) * 100}%, #242830 ${((quantity - projectType.minQty) / Math.max(1, projectType.maxQty - projectType.minQty)) * 100}%)`,
+              }}
+              className="mt-3 h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[#FFB000] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[2px] [&::-webkit-slider-thumb]:bg-[#FFB000] [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(255,176,0,0.6)]"
             />
             <div className="mt-1 flex justify-between font-mono text-[11px] text-[#F8F8F5]/45">
               <span>
@@ -274,7 +294,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
         </div>
 
         {/* Live Output Summary */}
-        <div className="flex flex-col justify-between rounded-[5px] border border-[#F8F8F5]/14 bg-[#101215] p-6 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-[7px] border border-white/12 bg-white/[0.03] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] lg:col-span-5">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFB000]">
               Estimated Budget
@@ -308,7 +328,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
           <button
             type="button"
             onClick={handleApply}
-            className="mw-plate-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[5px] bg-[#F8F8F5] px-5 py-3 text-sm font-semibold text-[#14161A]"
+            className="mw-plate-btn mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-3 text-sm font-semibold text-[#14161A] shadow-[0_10px_28px_rgba(255,176,0,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
           >
             {applied ? (
               <>
@@ -316,10 +336,7 @@ export function QuoteEstimator({ onApplyEstimate }: QuoteEstimatorProps) {
                 <span>Attached to Quote Form Below</span>
               </>
             ) : (
-              <>
-                <span>Attach Estimate to Form</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </>
+              <span>Attach Estimate to Form</span>
             )}
           </button>
         </div>
