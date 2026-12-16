@@ -17,14 +17,15 @@ export interface ProjectItem {
   id: string;
   title: string;
   category:
-    | 'Gates & Maharaja Gates'
-    | 'Steel Structures'
-    | 'Railings & Grills'
-    | 'Welding & Repairs';
+    | 'Gates & Fencing'
+    | 'Steel Trusses & Canopies'
+    | 'Custom Metal Furniture'
+    | 'Staircases, Grills & Welding';
   location: string;
   material: string;
   duration: string;
   image: string;
+  gallery: string[];
   description: string;
 }
 
@@ -605,135 +606,184 @@ export const SERVICES: ServiceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'proj-1',
-    title: 'Royal Scrollwork Maharaja Gate',
-    category: 'Gates & Maharaja Gates',
+    title: 'Custom Vintage Car-Body Sofa (Red & SS Patio)',
+    category: 'Custom Metal Furniture',
     location: 'Lakeside, Pokhara',
-    material: 'Heavy Wrought Iron & 14G MS Frame',
-    duration: '16 Days',
-    image: '/images/royal-maharaja-gate-pokhara.jpg',
+    material: 'Hand-Formed MS Sheet & SS 304 Railing',
+    duration: '18 Days',
+    image: '/images/projects/vintage-car-sofa-red.jpg',
+    gallery: [
+      '/images/projects/vintage-car-sofa-red.jpg',
+      '/images/projects/vintage-car-sofa-patio-railing.jpg',
+      '/images/projects/vintage-car-sofa-frame.jpg',
+    ],
     description:
-      'Custom 14-foot double-leaf Maharaja entrance gate with hand-forged scrollwork, bronze accent medallions, and integrated pedestrian door.',
+      'Bespoke vintage car-front sofa hand-fabricated from steel sheet metal in our Pardi workshop, paired with an outdoor stainless steel railing.',
   },
   {
     id: 'proj-2',
-    title: 'CNC Laser-Cut Mandala Gate',
-    category: 'Gates & Maharaja Gates',
-    location: 'Birauta, Pokhara',
-    material: '3000W CNC MS Plate & Powder Coat',
-    duration: '14 Days',
-    image: '/images/cnc-laser-mandala-gate-pokhara.jpg',
+    title: 'Compound Security Fence & Gold-Spear Railing',
+    category: 'Gates & Fencing',
+    location: 'Pokhara Valley',
+    material: 'Mild Steel Lattice, Gold Spears & Canopy',
+    duration: '10 Days',
+    image: '/images/projects/compound-fence-finished.jpg',
+    gallery: [
+      '/images/projects/compound-fence-finished.jpg',
+      '/images/projects/compound-fence-gold-spears.jpg',
+      '/images/projects/compound-fence-before.jpg',
+    ],
     description:
-      'Precision-cut mandala privacy panels fabricated on our Raycus 3000W CNC Fiber Laser and oven-cured at 200°C for a weatherproof finish.',
+      'Complete residential compound security fencing with decorative diamond lattice, gold-tipped spear finials, and front porch canopy.',
   },
   {
     id: 'proj-3',
-    title: 'Modern Minimalist Slat Gate',
-    category: 'Gates & Maharaja Gates',
-    location: 'Pardi, Pokhara-17',
-    material: 'Galvanized RHS & Baked Matte Finish',
-    duration: '10 Days',
-    image: '/images/finished-luxury-slat-gate-pokhara.jpg',
+    title: 'Rooftop Steel Truss & Terrace Canopy',
+    category: 'Steel Trusses & Canopies',
+    location: 'Pokhara, Kaski',
+    material: 'Structural MS Truss & Corrugated Roofing',
+    duration: '14 Days',
+    image: '/images/projects/rooftop-terrace-canopy-finished.jpg',
+    gallery: [
+      '/images/projects/rooftop-terrace-canopy-finished.jpg',
+      '/images/projects/rooftop-truss-sheeted.jpg',
+      '/images/projects/rooftop-truss-erection-1.jpg',
+      '/images/projects/rooftop-truss-erection-2.jpg',
+    ],
     description:
-      'Contemporary horizontal slat compound gate with concealed hinges and heavy-duty lockbox.',
+      'Full-span rooftop steel truss engineered for Pokhara wind and monsoon loads, complete with corrugated roofing and terrace railings.',
   },
   {
     id: 'proj-4',
-    title: 'Automated Sliding Gate & Motor',
-    category: 'Gates & Maharaja Gates',
-    location: 'Lakeside North, Pokhara',
-    material: 'MS Frame + Heavy-Duty Sliding Motor',
-    duration: '12 Days',
-    image: '/images/automatic-sliding-motor-pokhara.jpg',
+    title: 'Classic Black Vintage Car Sofa (Indoor Cafe)',
+    category: 'Custom Metal Furniture',
+    location: 'Pokhara',
+    material: 'Formed Steel Shell & Custom Upholstery',
+    duration: '16 Days',
+    image: '/images/projects/vintage-car-sofa-black.jpg',
+    gallery: [
+      '/images/projects/vintage-car-sofa-black.jpg',
+      '/images/projects/vintage-car-sofa-frame.jpg',
+    ],
     description:
-      'Motorized sliding compound gate with precision V-groove track, remote control access, and safety sensor wiring.',
+      'Custom automotive-inspired steel lounge sofa with working headlights, chrome bumper trim, and black leather seating.',
   },
   {
     id: 'proj-5',
-    title: 'Industrial Warehouse PEB Structure',
-    category: 'Steel Structures',
-    location: 'Pokhara Industrial Area',
-    material: 'IS 2062 Structural Steel & SHS',
-    duration: '24 Days',
-    image: '/images/industrial-warehouse-peb-pokhara.jpg',
+    title: 'Multi-Story Residential Rooftop Frame & Shed',
+    category: 'Steel Trusses & Canopies',
+    location: 'Pokhara-17',
+    material: 'Heavy SHS Columns & Pitched Roof Truss',
+    duration: '15 Days',
+    image: '/images/projects/completed-house-rooftop-truss.jpg',
+    gallery: [
+      '/images/projects/completed-house-rooftop-truss.jpg',
+      '/images/projects/multi-story-rooftop-frame.jpg',
+      '/images/projects/corrugated-roof-sheet-truss.jpg',
+    ],
     description:
-      'Engineered clear-span pre-engineered steel building and roof truss system for a commercial logistics facility.',
+      'Elevated steel terrace shed and protective roof structure built atop a 4-story residential home.',
   },
   {
     id: 'proj-6',
-    title: 'Lakeside Rooftop Resort Truss',
-    category: 'Steel Structures',
-    location: 'Lakeside, Pokhara',
-    material: 'Galvanized RHS & Polycarbonate',
-    duration: '15 Days',
-    image: '/images/lakeside-rooftop-resort-truss-pokhara.jpg',
+    title: 'Outdoor Steel Spiral Staircase',
+    category: 'Staircases, Grills & Welding',
+    location: 'Pokhara',
+    material: 'Rolled MS Stringer & Anti-Slip Treads',
+    duration: '9 Days',
+    image: '/images/projects/outdoor-spiral-staircase.jpg',
+    gallery: ['/images/projects/outdoor-spiral-staircase.jpg'],
     description:
-      'Weather-resistant rooftop dining canopy and truss engineered for lakeside winds with concealed rainwater guttering.',
+      'Space-saving exterior spiral staircase fabricated and anchored for direct rooftop access.',
   },
   {
     id: 'proj-7',
-    title: 'Finished Rooftop Restaurant Truss',
-    category: 'Steel Structures',
-    location: 'Mahendrapul, Pokhara',
-    material: 'Structural Steel & Acoustic Roofing',
-    duration: '18 Days',
-    image: '/images/finished-rooftop-restaurant-truss-pokhara.jpg',
+    title: 'Porch Canopy & Custom Compound Gate',
+    category: 'Gates & Fencing',
+    location: 'Pokhara',
+    material: 'MS Frame & Translucent Polycarbonate',
+    duration: '7 Days',
+    image: '/images/projects/porch-canopy-blue-gate.jpg',
+    gallery: ['/images/projects/porch-canopy-blue-gate.jpg'],
     description:
-      'Completed commercial rooftop restaurant enclosure fabricated in-house and erected on schedule.',
+      'Weather-shielded driveway porch canopy paired with a custom-fabricated compound gate and perimeter grill.',
   },
   {
     id: 'proj-8',
-    title: 'SS 304 & Glass Balustrade',
-    category: 'Railings & Grills',
-    location: 'New Road, Pokhara',
-    material: 'Stainless Steel 304 (TIG Welded)',
-    duration: '7 Days',
-    image: '/images/ss-glass-balustrade-pokhara.jpg',
+    title: 'Live-Edge Wood & Forged Steel Table Bases',
+    category: 'Custom Metal Furniture',
+    location: 'Pokhara',
+    material: 'Heavy MS Box Section & Matte Black Coat',
+    duration: '5 Days',
+    image: '/images/projects/live-edge-table-steel-legs.jpg',
+    gallery: [
+      '/images/projects/live-edge-table-steel-legs.jpg',
+      '/images/projects/steel-stone-cafe-table.jpg',
+    ],
     description:
-      'Brushed stainless steel and toughened glass balcony balustrade with invisible Argon TIG-welded joints.',
+      'Custom geometric steel table legs and cafe dining frames engineered to support heavy solid-wood slabs.',
   },
   {
     id: 'proj-9',
-    title: 'Luxury Spiral Staircase',
-    category: 'Railings & Grills',
-    location: 'Lakeside, Pokhara',
-    material: 'Rolled MS Stringer & SS Handrail',
-    duration: '14 Days',
-    image: '/images/luxury-spiral-staircase-pokhara.jpg',
+    title: 'Heavy-Duty Steel Bench & Lounge Frames',
+    category: 'Custom Metal Furniture',
+    location: 'Pardi Workshop, Pokhara-17',
+    material: 'MS Square Tube & Gloss Black Finish',
+    duration: '6 Days',
+    image: '/images/projects/steel-bench-gloss-black.jpg',
+    gallery: [
+      '/images/projects/steel-bench-gloss-black.jpg',
+      '/images/projects/steel-bench-primer.jpg',
+      '/images/projects/steel-chair-welding-shop.jpg',
+    ],
     description:
-      'Space-saving architectural spiral staircase with anti-slip treads and custom handrail.',
+      'Welded heavy-gauge steel sofa and armchair frames finished in glossy black protective enamel.',
   },
   {
     id: 'proj-10',
-    title: 'Architectural Window Security Grill',
-    category: 'Railings & Grills',
-    location: 'Chipledhunga, Pokhara',
-    material: 'Solid MS Bar & Powder Coating',
+    title: 'Collapsible Accordion Security Gate',
+    category: 'Gates & Fencing',
+    location: 'Pokhara',
+    material: 'MS Channel & Heavy Riveted Lattice',
     duration: '6 Days',
-    image: '/images/architectural-window-grill-pokhara.jpg',
+    image: '/images/projects/collapsible-accordion-gate.jpg',
+    gallery: [
+      '/images/projects/collapsible-accordion-gate.jpg',
+      '/images/projects/shop-counter-security-grill.jpg',
+    ],
     description:
-      'High-security architectural window grills anchored with heavy expansion bolts and oven-baked finish.',
+      'Heavy-duty folding collapsible steel gate and shop-front security grill built for commercial storefronts.',
   },
   {
     id: 'proj-11',
-    title: 'Residential Terrace Canopy',
-    category: 'Steel Structures',
-    location: 'Lekhnath, Pokhara',
-    material: 'Galvanized Steel & UPVC Sheet',
-    duration: '8 Days',
-    image: '/images/residential-terrace-canopy-pokhara.jpg',
+    title: 'Structural I-Beam Welding & Truss Assembly',
+    category: 'Staircases, Grills & Welding',
+    location: 'Pardi Workshop, Pokhara-17',
+    material: 'IS 2062 I-Beams & Heavy Baseplates',
+    duration: '5 Days',
+    image: '/images/projects/structural-ibeam-weld.jpg',
+    gallery: [
+      '/images/projects/structural-ibeam-weld.jpg',
+      '/images/projects/workshop-steel-truss-beams.jpg',
+      '/images/projects/workshop-steel-stock.jpg',
+    ],
     description:
-      'Clean-lined residential terrace shade protecting outdoor seating from Pokhara monsoon rain.',
+      'Full-penetration structural steel I-beam and baseplate welding for commercial columns and long-span trusses.',
   },
   {
     id: 'proj-12',
-    title: 'In-Progress Slat Gate & Truss Welding',
-    category: 'Welding & Repairs',
-    location: 'Pardi Workshop, Pokhara-17',
-    material: 'Argon TIG / MIG & Anti-Rust Priming',
-    duration: '3 Days',
-    image: '/images/raw-welded-slat-gate-construction-pokhara.jpg',
+    title: 'Expanded Metal Utility Cages & Exhaust Stacks',
+    category: 'Staircases, Grills & Welding',
+    location: 'Pokhara',
+    material: 'Expanded Mesh, MS Angle & Steel Flue',
+    duration: '4 Days',
+    image: '/images/projects/expanded-mesh-storage-rack.jpg',
+    gallery: [
+      '/images/projects/expanded-mesh-storage-rack.jpg',
+      '/images/projects/rooftop-exhaust-chimneys.jpg',
+    ],
     description:
-      'Precision jig welding, seam grinding, and structural reinforcement prior to 200°C powder coating.',
+      'Custom expanded-metal lockable storage racks and tall rooftop kitchen/industrial exhaust chimneys.',
   },
 ];
 

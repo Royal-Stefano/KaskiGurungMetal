@@ -860,12 +860,12 @@ export function HomePage() {
           <div className="mt-10 divide-y divide-[#F8F8F5]/12 border-y border-[#F8F8F5]/12">
             {SECTORS.map((sec, idx) => {
               const categoryMap: Record<string, string> = {
-                residential: 'Gates & Maharaja Gates',
-                hospitality: 'Steel Structures',
-                commercial: 'Railings & Grills',
-                industrial: 'Steel Structures',
-                institutional: 'Railings & Grills',
-                repairs: 'Welding & Repairs',
+                residential: 'Gates & Fencing',
+                hospitality: 'Steel Trusses & Canopies',
+                commercial: 'Custom Metal Furniture',
+                industrial: 'Steel Trusses & Canopies',
+                institutional: 'Staircases, Grills & Welding',
+                repairs: 'Staircases, Grills & Welding',
               };
               const targetCat = categoryMap[sec.id] ?? 'All';
               return (

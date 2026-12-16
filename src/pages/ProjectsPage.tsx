@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowUpRight, MapPin, Search, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, Search, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/workshopData';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
 
 const CATEGORIES = [
   'All',
-  'Gates & Maharaja Gates',
-  'Steel Structures',
-  'Railings & Grills',
-  'Welding & Repairs',
+  'Gates & Fencing',
+  'Steel Trusses & Canopies',
+  'Custom Metal Furniture',
+  'Staircases, Grills & Welding',
 ] as const;
 
 export function ProjectsPage() {
@@ -26,6 +26,7 @@ export function ProjectsPage() {
     useState<(typeof CATEGORIES)[number]>(validInitial);
   const [query, setQuery] = useState('');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [modalPhotoIdx, setModalPhotoIdx] = useState(0);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -47,6 +48,11 @@ export function ProjectsPage() {
     }
   };
 
+  const openProjectModal = (project: ProjectItem) => {
+    setModalPhotoIdx(0);
+    setActiveProject(project);
+  };
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return PROJECTS.filter((p) => {
@@ -56,7 +62,8 @@ export function ProjectsPage() {
         !q ||
         p.title.toLowerCase().includes(q) ||
         p.location.toLowerCase().includes(q) ||
-        p.material.toLowerCase().includes(q);
+        p.material.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q);
       return catMatch && searchMatch;
     });
   }, [selectedCategory, query]);
@@ -71,45 +78,54 @@ export function ProjectsPage() {
     }
   }, [activeProject]);
 
+  const activePhotos = activeProject?.gallery?.length
+    ? activeProject.gallery
+    : activeProject
+      ? [activeProject.image]
+      : [];
+
   return (
     <div>
       {/* Millwright Page Hero */}
       <section className="border-b border-[#F8F8F5]/14 bg-[#14161A] pt-36 pb-14 text-[#F8F8F5]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
-            <Link to="/" className="text-[#F8F8F5]/55 hover:text-white">
-              Home
-            </Link>{' '}
-            / Projects
+          <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
+            <span className="mw-lamp" />
+            <span>
+              <Link to="/" className="text-[#F8F8F5]/55 hover:text-white">
+                Home
+              </Link>{' '}
+              / Projects
+            </span>
           </div>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
-            Recent work in <span className="mw-amb">Pokhara.</span>
+            Original work in <span className="mw-amb">Pokhara.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">
-            Completed gates, steel trusses, and stainless railings installed across
-            Pokhara Valley.
+            Real photos from our Pardi workshop and client sites—gates, rooftop
+            trusses, custom vintage car sofas, spiral staircases, and steelwork.
           </p>
 
           <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
             <div>
-              <span className="text-[#FFB000]">12 Projects</span> — Pokhara &amp;
-              Lekhnath
+              <span className="text-[#FFB000]">12 Original Projects</span> — Multi-photo
+              sets
             </div>
             <div>
-              <span className="text-[#FFB000]">4 Categories</span> — Gates, Steel,
-              Railings, Repairs
+              <span className="text-[#FFB000]">4 Categories</span> — Gates, Trusses,
+              Furniture, Welding
             </div>
             <div>
-              <span className="text-[#FFB000]">Strong Steel</span> — Rust-proof finish
+              <span className="text-[#FFB000]">100% Real Photos</span> — Built in
+              Pardi-17
             </div>
           </div>
         </div>
       </section>
 
-      {/* Filter & 2/3-Col Project Grid */}
+      {/* Filter & Project Grid */}
       <section className="bg-[#101215] py-16 text-[#F8F8F5]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          {/* Search + Millwright Squared Chip Filter */}
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div
               className="flex flex-wrap gap-2"
@@ -149,7 +165,7 @@ export function ProjectsPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search Lakeside, Mandala, SS 304..."
+                placeholder="Search sofa, truss, gate, Pokhara..."
                 aria-label="Search projects"
                 className="w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] py-2 pl-9 pr-3 text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 focus:border-[#FFB000] focus:outline-none"
               />
@@ -158,64 +174,68 @@ export function ProjectsPage() {
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((project, idx) => (
-              <Reveal key={project.id} delay={idx * 60}>
+              <Reveal key={project.id} delay={idx * 50}>
                 <article className="mw-card-hover mw-spotlight group flex h-full flex-col justify-between overflow-hidden rounded-[5px] border border-[#F8F8F5]/14 bg-[#14161A]">
-                <button
-                  type="button"
-                  onClick={() => setActiveProject(project)}
-                  className="relative aspect-[4/3] w-full overflow-hidden text-left"
-                >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute bottom-3 right-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] uppercase text-[#FFB000] backdrop-blur-sm">
-                    Inspect Specs
-                  </span>
-                </button>
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#FFB000]">
-                      {project.category}
+                  <button
+                    type="button"
+                    onClick={() => openProjectModal(project)}
+                    className="relative aspect-[4/3] w-full overflow-hidden text-left"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute bottom-3 right-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] uppercase text-[#FFB000] backdrop-blur-sm">
+                      {project.gallery.length > 1
+                        ? `View ${project.gallery.length} Photos`
+                        : 'Inspect Specs'}
                     </span>
-                    <h2 className="mt-1.5 font-display text-xl font-semibold text-[#F8F8F5]">
-                      {project.title}
-                    </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-[#F8F8F5]/65 line-clamp-2 sm:text-sm">
-                      {project.description}
-                    </p>
+                  </button>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-[#FFB000]">
+                        {project.category}
+                      </span>
+                      <h2 className="mt-1.5 font-display text-xl font-semibold text-[#F8F8F5]">
+                        {project.title}
+                      </h2>
+                      <p className="mt-2 text-xs leading-relaxed text-[#F8F8F5]/65 line-clamp-2 sm:text-sm">
+                        {project.description}
+                      </p>
+                    </div>
+                    <div className="mt-4 flex items-center justify-between border-t border-[#F8F8F5]/12 pt-3 font-mono text-xs text-[#F8F8F5]/55">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-[#FFB000]" aria-hidden="true" />
+                        {project.location}
+                      </span>
+                      <span>{project.duration}</span>
+                    </div>
                   </div>
-                  <div className="mt-4 flex items-center justify-between border-t border-[#F8F8F5]/12 pt-3 font-mono text-xs text-[#F8F8F5]/55">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#FFB000]" aria-hidden="true" />
-                      {project.location}
-                    </span>
-                    <span>{project.duration}</span>
-                  </div>
-                </div>
-              </article>
+                </article>
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Native Dialog Spec Modal */}
+      {/* Multi-Photo Project Gallery & Spec Dialog */}
       <dialog
         ref={dialogRef}
         onClose={() => setActiveProject(null)}
         onClick={(e) => {
           if (e.target === dialogRef.current) setActiveProject(null);
         }}
-        className="m-auto max-w-2xl rounded-[5px] border border-[#F8F8F5]/20 bg-[#14161A] p-0 text-[#F8F8F5] shadow-2xl backdrop:bg-black/80"
+        className="m-auto max-w-3xl rounded-[5px] border border-[#F8F8F5]/20 bg-[#14161A] p-0 text-[#F8F8F5] shadow-2xl backdrop:bg-black/80"
       >
         {activeProject && (
           <div>
-            <div className="relative">
+            <div className="relative bg-[#0E1013]">
               <img
-                src={activeProject.image}
-                alt={activeProject.title}
+                src={activePhotos[modalPhotoIdx] ?? activeProject.image}
+                alt={`${activeProject.title} photo ${modalPhotoIdx + 1}`}
                 className="aspect-[16/10] w-full object-cover"
               />
               <button
@@ -226,7 +246,62 @@ export function ProjectsPage() {
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
+
+              {activePhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous project photo"
+                    onClick={() =>
+                      setModalPhotoIdx(
+                        (prev) =>
+                          (prev - 1 + activePhotos.length) % activePhotos.length
+                      )
+                    }
+                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next project photo"
+                    onClick={() =>
+                      setModalPhotoIdx((prev) => (prev + 1) % activePhotos.length)
+                    }
+                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
+                  >
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <div className="absolute bottom-3 left-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-xs text-[#FFB000]">
+                    Photo {modalPhotoIdx + 1} / {activePhotos.length}
+                  </div>
+                </>
+              )}
             </div>
+
+            {activePhotos.length > 1 && (
+              <div className="flex gap-2 overflow-x-auto border-b border-[#F8F8F5]/12 bg-[#101215] px-6 py-3">
+                {activePhotos.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setModalPhotoIdx(i)}
+                    className={`h-12 w-16 shrink-0 overflow-hidden rounded-[3px] border-2 transition-all ${
+                      i === modalPhotoIdx
+                        ? 'border-[#FFB000]'
+                        : 'border-transparent opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+
             <div className="p-6 sm:p-8">
               <span className="font-mono text-xs uppercase tracking-wider text-[#FFB000]">
                 {activeProject.category}
@@ -252,7 +327,7 @@ export function ProjectsPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#F8F8F5]/50">Turnaround</dt>
+                  <dt className="text-[#F8F8F5]/50">Time</dt>
                   <dd className="mt-1 font-semibold text-[#FFB000]">
                     {activeProject.duration}
                   </dd>
