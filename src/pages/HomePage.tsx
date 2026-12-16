@@ -256,7 +256,7 @@ function BentoProjectCard({
         className="mw-photo-reveal absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E]/95 via-[#090B0E]/45 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090B0E] via-[#090B0E]/55 to-transparent"
         aria-hidden="true"
       />
 
@@ -280,28 +280,33 @@ function BentoProjectCard({
         )}
       </div>
 
-      {/* Bottom Editorial Caption */}
-      <div className="relative z-10 p-5">
-        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-[#FFB000]">
-          <span>{project.category}</span>
-          <span className="text-[#F8F8F5]/65">{project.location}</span>
+      {/* Minimal Bottom Caption */}
+      <div className={`relative z-10 ${featured ? 'p-6' : 'p-4 sm:p-5'}`}>
+        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider">
+          <span className="truncate text-[#FFB000]">{project.category}</span>
+          <span className="shrink-0 whitespace-nowrap text-[#F8F8F5]/65">
+            {project.location}
+          </span>
         </div>
+
         <h3
-          className={`mt-1.5 font-display font-semibold text-[#F8F8F5] transition-colors group-hover:text-[#FFB000] ${
-            featured ? 'text-2xl sm:text-3xl' : 'text-lg'
+          className={`mt-1.5 font-display font-semibold leading-snug text-[#F8F8F5] transition-colors group-hover:text-[#FFB000] ${
+            featured ? 'text-2xl sm:text-3xl' : 'text-base sm:text-lg'
           }`}
         >
           {project.title}
         </h3>
+
         {featured && (
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-[#F8F8F5]/70">
-            {project.description}
-          </p>
+          <div className="mt-2.5 flex items-end justify-between gap-4">
+            <p className="line-clamp-2 max-w-md text-xs leading-relaxed text-[#F8F8F5]/75 sm:text-sm">
+              {project.description}
+            </p>
+            <span className="shrink-0 whitespace-nowrap rounded-[3px] border border-[#FFB000]/35 bg-[#FFB000]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FFB000]">
+              {project.duration}
+            </span>
+          </div>
         )}
-        <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 font-mono text-[10px] uppercase tracking-wider text-[#F8F8F5]/55">
-          <span>{project.material}</span>
-          <span className="text-[#FFB000]">{project.duration}</span>
-        </div>
       </div>
     </button>
   );
@@ -1056,7 +1061,7 @@ export function HomePage() {
             <div>
               <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
                 <span className="mw-lamp" />
-                <span>Featured Commissions · Hover to Preview</span>
+                <span>Featured Projects</span>
               </div>
               <h2 className="mt-2 font-display text-3xl font-semibold sm:text-5xl">
                 Recent work in Pokhara.
