@@ -1,5 +1,15 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Compass, Layers, ShieldCheck, Sun, Moon } from 'lucide-react';
+import {
+  Check,
+  Compass,
+  Copy,
+  Layers,
+  Moon,
+  Play,
+  ShieldCheck,
+  Square,
+  Sun,
+} from 'lucide-react';
 import type { EstimatePayload } from './QuoteEstimator';
 
 interface GateConfiguratorProps {
@@ -86,6 +96,9 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   const [heightFt, setHeightFt] = useState(6);
   const [viewMode, setViewMode] = useState<'rendered' | 'wireframe'>('rendered');
   const [lighting, setLighting] = useState<'night' | 'day'>('night');
+  const [unit, setUnit] = useState<'ft' | 'mm'>('ft');
+  const [isGateOpen, setIsGateOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const selectedStyle = useMemo(
     () => STYLES.find((s) => s.id === styleId) ?? STYLES[0],
@@ -101,16 +114,32 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   );
 
   const areaSqFt = widthFt * heightFt;
+  const widthMm = Math.round(widthFt * 304.8);
+  const heightMm = Math.round(heightFt * 304.8);
+  const areaSqM = (areaSqFt * 0.092903).toFixed(2);
   const estWeightKg = Math.round(areaSqFt * selectedStyle.weightFactor);
   const pillarSpec = estWeightKg > 300 ? '14" × 14" RCC + Anchor Plate' : '12" × 12" RCC Pillar';
-  const minNpr =
-    Math.round((areaSqFt * selectedStyle.ratePerSqFt * 0.92 + selectedOpening.addCost) / 100) *
-    100;
-  const maxNpr =
-    Math.round((areaSqFt * selectedStyle.ratePerSqFt * 1.12 + selectedOpening.addCost) / 100) *
-    100;
+  const baseMinNpr = Math.round((areaSqFt * selectedStyle.ratePerSqFt * 0.92) / 100) * 100;
+  const baseMaxNpr = Math.round((areaSqFt * selectedStyle.ratePerSqFt * 1.12) / 100) * 100;
+  const minNpr = baseMinNpr + selectedOpening.addCost;
+  const maxNpr = baseMaxNpr + selectedOpening.addCost;
 
   const formatNpr = (val: number) => `NPR ${val.toLocaleString('en-NP')}`;
+
+  const handleCopySpec = () => {
+    const specText = [
+      `KASKI GURUNG METAL WORKSHOP — CAD SPEC`,
+      `Style: ${selectedStyle.name}`,
+      `Opening: ${selectedOpening.label}`,
+      `Finish: ${selectedFinish.name}`,
+      `Dimensions: ${widthFt} ft × ${heightFt} ft (${widthMm} mm × ${heightMm} mm) · ${areaSqFt} sq.ft`,
+      `Gauge: ${selectedStyle.gauge} | Est. Weight: ~${estWeightKg} kg | Pillar: ${pillarSpec}`,
+      `Estimate: ${formatNpr(minNpr)} – ${formatNpr(maxNpr)} (${selectedStyle.leadTime})`,
+    ].join('\n');
+    navigator.clipboard?.writeText(specText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handleSend = () => {
     onRequestQuote?.({
@@ -149,12 +178,61 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             <div className="flex items-center gap-2.5">
               <span className="mw-lamp" />
               <Compass className="h-4 w-4 text-[#FFB000]" aria-hidden="true" />
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F8F8F5]">
-                CAD Elevation Studio
-              </span>
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F8F8F5]">
+                  CAD Elevation Studio
+                </span>
+                <span className="ml-2.5 hidden font-mono text-[10px] uppercase tracking-widest text-[#F8F8F5]/40 sm:inline">
+                  ELV-A01 · 1:25
+                </span>
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {styleId !== 'ss-balustrade' && (
+                <button
+                  type="button"
+                  onClick={() => setIsGateOpen((prev) => !prev)}
+                  className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+                    isGateOpen
+                      ? 'border-[#FFB000] bg-[#FFB000]/15 text-[#FFB000]'
+                      : 'border-[#F8F8F5]/16 bg-[#14161A] text-[#F8F8F5]/75 hover:border-[#FFB000]/50 hover:text-white'
+                  }`}
+                >
+                  {isGateOpen ? (
+                    <Square className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                  ) : (
+                    <Play className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                  )}
+                  <span>{isGateOpen ? 'Close Gate' : 'Simulate Open'}</span>
+                </button>
+              )}
+
+              <div className="flex rounded-[3px] border border-[#F8F8F5]/16 bg-[#14161A] p-0.5 font-mono text-[10px] uppercase">
+                <button
+                  type="button"
+                  onClick={() => setUnit('ft')}
+                  className={`rounded-[2px] px-2 py-1 transition-colors ${
+                    unit === 'ft'
+                      ? 'bg-[#F8F8F5]/16 font-semibold text-[#FFB000]'
+                      : 'text-[#F8F8F5]/55 hover:text-white'
+                  }`}
+                >
+                  FT
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUnit('mm')}
+                  className={`rounded-[2px] px-2 py-1 transition-colors ${
+                    unit === 'mm'
+                      ? 'bg-[#F8F8F5]/16 font-semibold text-[#FFB000]'
+                      : 'text-[#F8F8F5]/55 hover:text-white'
+                  }`}
+                >
+                  MM
+                </button>
+              </div>
+
               <div className="flex rounded-[3px] border border-[#F8F8F5]/16 bg-[#14161A] p-0.5 font-mono text-[10px] uppercase">
                 <button
                   type="button"
@@ -182,6 +260,20 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
 
               <button
                 type="button"
+                aria-label="Copy CAD specification"
+                onClick={handleCopySpec}
+                className="inline-flex h-7 items-center gap-1 rounded-[3px] border border-[#F8F8F5]/16 bg-[#14161A] px-2 font-mono text-[10px] uppercase text-[#F8F8F5]/75 hover:border-[#FFB000] hover:text-[#FFB000]"
+              >
+                {copied ? (
+                  <Check className="h-3 w-3 text-emerald-400" aria-hidden="true" />
+                ) : (
+                  <Copy className="h-3 w-3" aria-hidden="true" />
+                )}
+                <span className="hidden sm:inline">{copied ? 'Copied' : 'Spec'}</span>
+              </button>
+
+              <button
+                type="button"
                 aria-label="Toggle stage lighting"
                 onClick={() => setLighting((prev) => (prev === 'night' ? 'day' : 'night'))}
                 className="flex h-7 w-7 items-center justify-center rounded-[3px] border border-[#F8F8F5]/16 bg-[#14161A] text-[#FFB000] hover:border-[#FFB000]"
@@ -197,6 +289,19 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
 
           {/* Live SVG Elevation Canvas */}
           <div className="relative my-6 flex items-center justify-center py-4">
+            {/* CAD Corner Fiducials */}
+            <span className="pointer-events-none absolute left-0 top-0 font-mono text-[10px] text-[#FFB000]/45">
+              +
+            </span>
+            <span className="pointer-events-none absolute right-0 top-0 font-mono text-[10px] text-[#FFB000]/45">
+              +
+            </span>
+            <span className="pointer-events-none absolute bottom-0 left-0 font-mono text-[10px] text-[#FFB000]/45">
+              +
+            </span>
+            <span className="pointer-events-none absolute bottom-0 right-0 font-mono text-[10px] text-[#FFB000]/45">
+              +
+            </span>
             <svg
               viewBox="0 0 480 265"
               className="w-full max-w-xl drop-shadow-[0_24px_36px_rgba(0,0,0,0.6)]"
@@ -316,7 +421,19 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   />
                 </g>
               ) : (
-                <g>
+                <g
+                  style={{
+                    transform:
+                      isGateOpen && openingId !== 'swing'
+                        ? 'translateX(145px)'
+                        : isGateOpen && openingId === 'swing'
+                          ? 'scaleY(0.96)'
+                          : 'none',
+                    transformOrigin: '240px 124px',
+                    transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    opacity: isGateOpen && openingId === 'swing' ? 0.32 : 1,
+                  }}
+                >
                   {/* Left & Right Gate Leaves */}
                   <rect
                     x="64"
@@ -470,7 +587,9 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                 fontSize="10.5"
                 fontFamily="JetBrains Mono, monospace"
               >
-                WIDTH: {widthFt}.0 FT • AREA: {areaSqFt} SQ.FT
+                {unit === 'ft'
+                  ? `WIDTH: ${widthFt}.0 FT • AREA: ${areaSqFt} SQ.FT`
+                  : `WIDTH: ${widthMm.toLocaleString()} MM • AREA: ${areaSqM} M²`}
               </text>
 
               <line x1="18" y1="48" x2="18" y2="200" stroke="#9CA3AF" strokeWidth="1" />
@@ -483,7 +602,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                 fontSize="9.5"
                 fontFamily="JetBrains Mono, monospace"
               >
-                {heightFt}.0 FT (H)
+                {unit === 'ft' ? `${heightFt}.0 FT (H)` : `${heightMm} MM (H)`}
               </text>
             </svg>
           </div>
@@ -522,24 +641,37 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             </div>
 
             <div>
-              <label
-                htmlFor="cfg-style"
-                className="block font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/65"
-              >
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/65">
                 01 Architectural Style
-              </label>
-              <select
-                id="cfg-style"
-                value={styleId}
-                onChange={(e) => setStyleId(e.target.value)}
-                className="mt-1.5 w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#101215] px-3.5 py-2.5 text-sm font-medium text-[#F8F8F5] focus:border-[#FFB000] focus:outline-none"
-              >
-                {STYLES.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </select>
+              </span>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {STYLES.map((s) => {
+                  const active = styleId === s.id;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        setStyleId(s.id);
+                        if (s.id === 'ss-balustrade') setIsGateOpen(false);
+                      }}
+                      className={`rounded-[4px] border p-2.5 text-left transition-all ${
+                        active
+                          ? 'border-[#FFB000] bg-[#FFB000]/10 text-[#F8F8F5]'
+                          : 'border-[#F8F8F5]/14 bg-[#101215] text-[#F8F8F5]/75 hover:border-[#F8F8F5]/35'
+                      }`}
+                    >
+                      <div className="font-display text-xs font-semibold leading-snug">
+                        {s.name}
+                      </div>
+                      <div className="mt-1 font-mono text-[10px] text-[#FFB000]">
+                        NPR {s.ratePerSqFt}/sq.ft
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div>
@@ -592,7 +724,10 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
               <div>
                 <div className="flex justify-between font-mono text-xs text-[#F8F8F5]/75">
                   <label htmlFor="cfg-width">Width</label>
-                  <span className="text-[#FFB000]">{widthFt} ft</span>
+                  <span className="text-[#FFB000]">
+                    {widthFt} ft{' '}
+                    <span className="text-[#F8F8F5]/45">({(widthFt * 0.3048).toFixed(1)}m)</span>
+                  </span>
                 </div>
                 <input
                   id="cfg-width"
@@ -607,7 +742,10 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
               <div>
                 <div className="flex justify-between font-mono text-xs text-[#F8F8F5]/75">
                   <label htmlFor="cfg-height">Height</label>
-                  <span className="text-[#FFB000]">{heightFt} ft</span>
+                  <span className="text-[#FFB000]">
+                    {heightFt} ft{' '}
+                    <span className="text-[#F8F8F5]/45">({(heightFt * 0.3048).toFixed(1)}m)</span>
+                  </span>
                 </div>
                 <input
                   id="cfg-height"
@@ -623,7 +761,20 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
           </div>
 
           <div className="mt-6 border-t border-[#F8F8F5]/12 pt-5">
-            <div className="flex items-baseline justify-between">
+            <div className="mb-3 space-y-1 font-mono text-[11px] text-[#F8F8F5]/55">
+              <div className="flex justify-between">
+                <span>Fabrication &amp; Finish ({areaSqFt} sq.ft)</span>
+                <span>{formatNpr(baseMinNpr)} – {formatNpr(baseMaxNpr)}</span>
+              </div>
+              {selectedOpening.addCost > 0 && (
+                <div className="flex justify-between text-[#F8F8F5]/70">
+                  <span>{selectedOpening.label} Hardware</span>
+                  <span>+ {formatNpr(selectedOpening.addCost)}</span>
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-baseline justify-between border-t border-[#F8F8F5]/10 pt-3">
               <span className="font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/55">
                 Estimated Price
               </span>
@@ -643,10 +794,6 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
               <span>Send Blueprint for Quote</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45"
-                aria-hidden="true"
-              />
             </button>
           </div>
         </div>
