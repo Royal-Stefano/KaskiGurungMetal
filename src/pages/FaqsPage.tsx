@@ -5,6 +5,7 @@ import { FAQS } from '../data/workshopData';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
+import { WorkshopMarquee } from '../components/WorkshopMarquee';
 
 const FAQ_CATEGORIES = [
   'All',
@@ -35,19 +36,35 @@ export function FaqsPage() {
       {/* Millwright Page Hero */}
       <section className="border-b border-[#F8F8F5]/14 bg-[#14161A] pt-36 pb-14 text-[#F8F8F5]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
-            <Link to="/" className="text-[#F8F8F5]/55 hover:text-white">
-              Home
-            </Link>{' '}
-            / FAQ
+          <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
+            <span className="mw-lamp" />
+            <span>
+              <Link to="/" className="text-[#F8F8F5]/55 hover:text-white">
+                Home
+              </Link>{' '}
+              / FAQ
+            </span>
           </div>
-          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
+          <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.025em] sm:text-6xl">
             Common <span className="mw-amb">questions.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">
-            Quick answers about gate designs, steel thickness, Pokhara visits, and
-            pricing.
+            Clear, practical answers on steel gauges, 200°C powder coating,
+            Pokhara site visits, timelines, and structural warranties.
           </p>
+
+          <WorkshopMarquee
+            items={[
+              'Free Pokhara Site Measurement',
+              '24h Written NPR Estimate',
+              '14G–16G Heavy-Gauge Steel',
+              '200°C Anti-Rust Coating',
+              'Pokhara Valley & Lekhnath',
+              'On-Site Welding & Repairs',
+              'Transparent Sq.Ft Pricing',
+              'Structural Weld Warranty',
+            ]}
+          />
         </div>
       </section>
 
