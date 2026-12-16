@@ -14,6 +14,7 @@ import { COMPANY_INFO, SERVICES } from '../data/workshopData';
 import { QuoteEstimator, type EstimatePayload } from '../components/QuoteEstimator';
 import { Reveal } from '../components/Reveal';
 import { StudioDropdown } from '../components/StudioDropdown';
+import { WorkshopMarquee } from '../components/WorkshopMarquee';
 
 const CONTACT_METHODS = ['Phone Call', 'WhatsApp', 'Email'] as const;
 const URGENCY_LEVELS = ['Standard Timeline', 'Urgent / Repair'] as const;
@@ -98,17 +99,18 @@ export function ContactPage() {
             in Pokhara.
           </p>
 
-          <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
-            <div>
-              <span className="text-[#FFB000]">24h Response</span> — Clear NPR quote
-            </div>
-            <div>
-              <span className="text-[#FFB000]">Free Site Visit</span> — Across Pokhara
-            </div>
-            <div>
-              <span className="text-[#FFB000]">Pardi-17 Shop</span> — Sun–Fri 7am–6:30pm
-            </div>
-          </div>
+          <WorkshopMarquee
+            items={[
+              '24h Written Quote',
+              'Free Pokhara Site Visit',
+              'Laser Measurement',
+              'Pardi-17 Workshop',
+              'Sun–Fri 7:00 AM – 6:30 PM',
+              'Custom Gates & Trusses',
+              'SS 304 Railings',
+              'On-Site Welding & Repair',
+            ]}
+          />
         </div>
       </section>
 

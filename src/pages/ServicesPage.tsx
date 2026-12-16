@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { SERVICES } from '../data/workshopData';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
+import { WorkshopMarquee } from '../components/WorkshopMarquee';
 
 export function ServicesPage() {
   const [openIdx, setOpenIdx] = useState(0);
@@ -37,18 +38,7 @@ export function ServicesPage() {
             Pardi, Pokhara.
           </p>
 
-          <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
-            <div>
-              <span className="text-[#FFB000]">06 Services</span> — Gates to steelwork
-            </div>
-            <div>
-              <span className="text-[#FFB000]">Certified Steel</span> — Thick &amp;
-              rust-proof
-            </div>
-            <div>
-              <span className="text-[#FFB000]">24h Quote</span> — Free Pokhara visit
-            </div>
-          </div>
+          <WorkshopMarquee />
         </div>
       </section>
 

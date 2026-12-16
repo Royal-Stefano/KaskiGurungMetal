@@ -15,6 +15,7 @@ import {
 import { PROJECTS, type ProjectItem } from '../data/workshopData';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
+import { WorkshopMarquee } from '../components/WorkshopMarquee';
 
 const CATEGORIES = [
   'All',
@@ -30,17 +31,6 @@ const CLIENT_TYPES = [
   'Hospitality',
   'Commercial',
   'Industrial',
-] as const;
-
-const WORKSHOP_SERVICES = [
-  'Custom Gates & Fencing',
-  'Steel Roof Trusses & Canopies',
-  'SS 304 Railings & Balustrades',
-  'Spiral & Straight Staircases',
-  'CNC Laser-Cut Gate Panels',
-  'Custom Metal Furniture',
-  'Collapsible Shutters & Grills',
-  'Structural Steel Welding',
 ] as const;
 
 export function ProjectsPage() {
@@ -183,19 +173,7 @@ export function ProjectsPage() {
             Valley.
           </p>
 
-          <div className="mw-marquee-wrap mt-10 overflow-hidden border-t border-[#F8F8F5]/14 pt-6 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <div className="mw-marquee-track items-center gap-8 font-mono text-xs uppercase tracking-[0.12em]">
-              {[...WORKSHOP_SERVICES, ...WORKSHOP_SERVICES].map((service, idx) => (
-                <div
-                  key={`${service}-${idx}`}
-                  className="flex shrink-0 items-center gap-8 whitespace-nowrap"
-                >
-                  <span className="text-[#F8F8F5]/85">{service}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#FFB000]" aria-hidden="true" />
-                </div>
-              ))}
-            </div>
-          </div>
+          <WorkshopMarquee />
         </div>
       </section>
 

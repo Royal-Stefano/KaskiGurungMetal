@@ -4,6 +4,7 @@ import { COMPANY_INFO, MACHINERY } from '../data/workshopData';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { AnimatedCounter, Reveal } from '../components/Reveal';
+import { WorkshopMarquee } from '../components/WorkshopMarquee';
 
 const WORKSHOP_STANDARDS = [
   {
@@ -61,18 +62,18 @@ export function AboutPage() {
             Pokhara-17 since {COMPANY_INFO.establishedBS} ({COMPANY_INFO.establishedAD}).
           </p>
 
-          <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
-            <div>
-              <span className="text-[#FFB000]">Est. 2058 B.S.</span> — Pardi, Pokhara-17
-            </div>
-            <div>
-              <span className="text-[#FFB000]">4 Core Machines</span> — CNC, Press,
-              Oven, TIG
-            </div>
-            <div>
-              <span className="text-[#FFB000]">99+ Projects</span> — Homes &amp; Hotels
-            </div>
-          </div>
+          <WorkshopMarquee
+            items={[
+              'Est. 2058 B.S. (2001 A.D.)',
+              '3000W CNC Fiber Laser',
+              '160-Ton Press Brake',
+              '200°C Powder Coat Oven',
+              'TIG & MIG Welding',
+              'Pardi-17, Pokhara',
+              'Residential & Hospitality',
+              'Structural Steelwork',
+            ]}
+          />
         </div>
       </section>
 
