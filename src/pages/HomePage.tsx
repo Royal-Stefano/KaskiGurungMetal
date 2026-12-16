@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -216,6 +216,35 @@ export function HomePage() {
   const [activePinIdx, setActivePinIdx] = useState(0);
   const [clientIdx, setClientIdx] = useState(0);
   const [reviewPaused, setReviewPaused] = useState(false);
+  const [projectsPaused, setProjectsPaused] = useState(false);
+  const projectsTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollProjects = (dir: -1 | 1) => {
+    const el = projectsTrackRef.current;
+    if (!el) return;
+    const step = Math.max(320, el.clientWidth * 0.85);
+    if (dir === 1 && el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
+      el.scrollTo({ left: 0, behavior: 'smooth' });
+    } else if (dir === -1 && el.scrollLeft <= 20) {
+      el.scrollTo({ left: el.scrollWidth, behavior: 'smooth' });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+  };
+
+  useEffect(() => {
+    if (projectsPaused) return;
+    const timer = window.setInterval(() => {
+      const el = projectsTrackRef.current;
+      if (!el) return;
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 20) {
+        el.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        el.scrollBy({ left: Math.max(320, el.clientWidth * 0.5), behavior: 'smooth' });
+      }
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [projectsPaused]);
 
   useEffect(() => {
     if (reviewPaused) return;
@@ -923,50 +952,81 @@ export function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
-                Projects
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
+                <span className="mw-lamp" />
+                <span>Projects · {PROJECTS.length} Commissions</span>
               </div>
               <h2 className="mt-2 font-display text-3xl font-semibold sm:text-5xl">
                 Recent work in Pokhara.
               </h2>
             </div>
-            <Link
-              to="/projects"
-              className="font-mono text-xs uppercase tracking-[0.12em] text-[#FFB000] hover:text-white"
-            >
-              All 12 projects →
-            </Link>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  aria-label="Previous projects"
+                  onClick={() => scrollProjects(-1)}
+                  className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
+                >
+                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next projects"
+                  onClick={() => scrollProjects(1)}
+                  className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/14 bg-[#14161A] text-[#F8F8F5] transition-colors hover:border-[#FFB000] hover:bg-[#FFB000] hover:text-[#14161A]"
+                >
+                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <Link
+                to="/projects"
+                className="font-mono text-xs uppercase tracking-[0.12em] text-[#FFB000] hover:text-white"
+              >
+                All {PROJECTS.length} projects →
+              </Link>
+            </div>
           </div>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.slice(0, 6).map((p, idx) => (
-              <Reveal key={p.id} delay={idx * 70}>
-                <Link
-                  to="/projects"
-                  onMouseMove={handleSpotlightMove}
-                  className="mw-card-hover mw-spotlight group block overflow-hidden rounded-[5px] border border-[#F8F8F5]/14 bg-[#14161A]"
-                >
-                <div className="aspect-[4/3] overflow-hidden">
+          <div
+            ref={projectsTrackRef}
+            onMouseEnter={() => setProjectsPaused(true)}
+            onMouseLeave={() => setProjectsPaused(false)}
+            className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {PROJECTS.map((p) => (
+              <Link
+                key={p.id}
+                to="/projects"
+                onMouseMove={handleSpotlightMove}
+                className="mw-card-hover mw-spotlight group w-[86%] shrink-0 snap-start overflow-hidden rounded-[6px] border border-[#F8F8F5]/14 bg-[#14161A] sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)]"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={p.image}
                     alt={p.title}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
+                  <span className="absolute left-3 top-3 rounded-[3px] border border-white/15 bg-[#14161A]/85 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#F8F8F5]/90 backdrop-blur-sm">
+                    {p.code}
+                  </span>
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between font-mono text-[11px] uppercase text-[#FFB000]">
                     <span>{p.location}</span>
                     <span className="text-[#F8F8F5]/55">{p.duration}</span>
                   </div>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-[#F8F8F5]">
+                  <h3 className="mt-2 font-display text-xl font-semibold text-[#F8F8F5] group-hover:text-[#FFB000] transition-colors">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#F8F8F5]/65">
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#F8F8F5]/65">
                     {p.description}
                   </p>
                 </div>
               </Link>
-              </Reveal>
             ))}
           </div>
         </div>
