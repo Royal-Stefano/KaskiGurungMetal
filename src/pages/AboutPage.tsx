@@ -77,13 +77,15 @@ export function AboutPage() {
       </section>
 
       <section className="bg-[#101215] py-20 text-[#F8F8F5]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-14">
+        <div className="mx-auto grid max-w-[1440px] items-stretch gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-14">
           <Reveal className="lg:col-span-6">
-            <img
-              src="/images/kaski-gurung-workshop-facility-pardi-pokhara.jpg"
-              alt="Kaski Gurung Metal Workshop facility in Pardi, Pokhara"
-              className="mw-ken-burns aspect-[4/3] w-full rounded-[5px] border border-[#F8F8F5]/14 object-cover"
-            />
+            <div className="relative h-64 overflow-hidden rounded-[5px] border border-[#F8F8F5]/14 sm:h-80 lg:h-full">
+              <img
+                src="/images/kaski-gurung-workshop-facility-pardi-pokhara.jpg"
+                alt="Kaski Gurung Metal Workshop facility in Pardi, Pokhara"
+                className="mw-ken-burns h-full w-full object-cover lg:absolute lg:inset-0"
+              />
+            </div>
           </Reveal>
           <Reveal delay={100} className="lg:col-span-6">
             <div className="font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">

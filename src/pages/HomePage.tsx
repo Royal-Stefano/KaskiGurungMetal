@@ -1244,13 +1244,13 @@ export function HomePage() {
             onMouseLeave={() => setReviewPaused(false)}
             className="mt-10 grid items-stretch gap-6 lg:grid-cols-12"
           >
-            {/* Left: Matched Project Photo */}
-            <div className="group relative overflow-hidden rounded-[8px] border border-white/14 bg-[#14161A] lg:col-span-5">
+            {/* Left: Matched Project Photo (matches right content height on lg+) */}
+            <div className="group relative h-64 overflow-hidden rounded-[8px] border border-white/14 bg-[#14161A] sm:h-72 lg:col-span-5 lg:h-auto">
               <img
                 key={`img-${activeClient.id}`}
                 src={activeClient.image}
                 alt={activeClient.project}
-                className="mw-slide-in h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:h-full lg:min-h-[380px]"
+                className="mw-slide-in h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 lg:absolute lg:inset-0"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/65 to-transparent p-5">
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFB000]">
