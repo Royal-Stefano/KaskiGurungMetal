@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight, MapPin, Search, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, Search, X } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/workshopData';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
 import { Reveal } from '../components/Reveal';
@@ -99,25 +99,25 @@ export function ProjectsPage() {
             </span>
           </div>
           <h1 className="mt-4 max-w-4xl font-display text-4xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">
-            Original work in <span className="mw-amb">Pokhara.</span>
+            Engineered across <span className="mw-amb">Pokhara.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-base text-[#F8F8F5]/70 sm:text-lg">
-            Real photos from our Pardi workshop and client sites—gates, rooftop
-            trusses, custom vintage car sofas, spiral staircases, and steelwork.
+            Selected residential, hospitality, and structural steel commissions
+            fabricated at our Pardi-17 workshop and installed across the Pokhara Valley.
           </p>
 
           <div className="mt-10 grid gap-4 border-t border-[#F8F8F5]/14 pt-6 font-mono text-xs uppercase tracking-[0.1em] sm:grid-cols-3">
             <div>
-              <span className="text-[#FFB000]">12 Original Projects</span> — Multi-photo
-              sets
+              <span className="text-[#FFB000]">12 Featured Commissions</span> — Residential
+              &amp; Commercial
             </div>
             <div>
-              <span className="text-[#FFB000]">4 Categories</span> — Gates, Trusses,
-              Furniture, Welding
+              <span className="text-[#FFB000]">4 Core Disciplines</span> — Gates, Trusses,
+              Furniture, Structural
             </div>
             <div>
-              <span className="text-[#FFB000]">100% Real Photos</span> — Built in
-              Pardi-17
+              <span className="text-[#FFB000]">In-House Fabrication</span> — Pardi-17,
+              Pokhara
             </div>
           </div>
         </div>
@@ -165,7 +165,7 @@ export function ProjectsPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search sofa, truss, gate, Pokhara..."
+                placeholder="Search by project, material, or location..."
                 aria-label="Search projects"
                 className="w-full rounded-[4px] border border-[#F8F8F5]/20 bg-[#14161A] py-2 pl-9 pr-3 text-xs text-[#F8F8F5] placeholder:text-[#F8F8F5]/40 focus:border-[#FFB000] focus:outline-none"
               />
@@ -190,8 +190,8 @@ export function ProjectsPage() {
                     />
                     <span className="absolute bottom-3 right-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-[11px] uppercase text-[#FFB000] backdrop-blur-sm">
                       {project.gallery.length > 1
-                        ? `View ${project.gallery.length} Photos`
-                        : 'Inspect Specs'}
+                        ? `${project.gallery.length} Photos · Specs`
+                        : 'View Specs'}
                     </span>
                   </button>
                   <div className="flex flex-1 flex-col justify-between p-5">
@@ -260,7 +260,7 @@ export function ProjectsPage() {
                     }
                     className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
                   >
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <button
                     type="button"
@@ -270,10 +270,11 @@ export function ProjectsPage() {
                     }
                     className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[4px] bg-[#14161A]/85 text-[#F8F8F5] hover:bg-[#FFB000] hover:text-[#14161A]"
                   >
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                   <div className="absolute bottom-3 left-3 rounded-[3px] bg-[#14161A]/85 px-2.5 py-1 font-mono text-xs text-[#FFB000]">
-                    Photo {modalPhotoIdx + 1} / {activePhotos.length}
+                    {String(modalPhotoIdx + 1).padStart(2, '0')} /{' '}
+                    {String(activePhotos.length).padStart(2, '0')}
                   </div>
                 </>
               )}
@@ -327,7 +328,7 @@ export function ProjectsPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#F8F8F5]/50">Time</dt>
+                  <dt className="text-[#F8F8F5]/50">Lead Time</dt>
                   <dd className="mt-1 font-semibold text-[#FFB000]">
                     {activeProject.duration}
                   </dd>
@@ -340,7 +341,6 @@ export function ProjectsPage() {
                   className="inline-flex items-center gap-2 rounded-[4px] bg-[#FFB000] px-5 py-2.5 text-sm font-semibold text-[#14161A] hover:brightness-95 transition-all"
                 >
                   <span>Request Similar Build</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>

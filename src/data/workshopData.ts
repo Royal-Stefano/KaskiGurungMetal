@@ -606,7 +606,7 @@ export const SERVICES: ServiceItem[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'proj-1',
-    title: 'Custom Vintage Car-Body Sofa (Red & SS Patio)',
+    title: 'Bespoke Automotive Lounge & SS Patio',
     category: 'Custom Metal Furniture',
     location: 'Lakeside, Pokhara',
     material: 'Hand-Formed MS Sheet & SS 304 Railing',
@@ -618,14 +618,14 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/vintage-car-sofa-frame.jpg',
     ],
     description:
-      'Bespoke vintage car-front sofa hand-fabricated from steel sheet metal in our Pardi workshop, paired with an outdoor stainless steel railing.',
+      'Custom-sculpted steel vintage car-front lounge finished in automotive crimson, paired with a brushed SS 304 terrace balustrade.',
   },
   {
     id: 'proj-2',
-    title: 'Compound Security Fence & Gold-Spear Railing',
+    title: 'Perimeter Security Fence & Spear Finials',
     category: 'Gates & Fencing',
     location: 'Pokhara Valley',
-    material: 'Mild Steel Lattice, Gold Spears & Canopy',
+    material: 'Mild Steel Lattice, Gold Finials & Canopy',
     duration: '10 Days',
     image: '/images/projects/compound-fence-finished.jpg',
     gallery: [
@@ -634,14 +634,14 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/compound-fence-before.jpg',
     ],
     description:
-      'Complete residential compound security fencing with decorative diamond lattice, gold-tipped spear finials, and front porch canopy.',
+      'Full residential boundary security system featuring diamond-lattice steel panels, gold-tipped spear finials, and an integrated entry canopy.',
   },
   {
     id: 'proj-3',
-    title: 'Rooftop Steel Truss & Terrace Canopy',
+    title: 'Clear-Span Rooftop Truss & Terrace Canopy',
     category: 'Steel Trusses & Canopies',
     location: 'Pokhara, Kaski',
-    material: 'Structural MS Truss & Corrugated Roofing',
+    material: 'Structural MS Truss & Corrugated Sheeting',
     duration: '14 Days',
     image: '/images/projects/rooftop-terrace-canopy-finished.jpg',
     gallery: [
@@ -651,14 +651,14 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/rooftop-truss-erection-2.jpg',
     ],
     description:
-      'Full-span rooftop steel truss engineered for Pokhara wind and monsoon loads, complete with corrugated roofing and terrace railings.',
+      'Engineered rooftop steel truss built for Pokhara wind and monsoon loads, complete with colour-coated roofing and perimeter terrace guardrails.',
   },
   {
     id: 'proj-4',
-    title: 'Classic Black Vintage Car Sofa (Indoor Cafe)',
+    title: 'Heritage Black Automotive Lounge Sofa',
     category: 'Custom Metal Furniture',
     location: 'Pokhara',
-    material: 'Formed Steel Shell & Custom Upholstery',
+    material: 'Formed Steel Shell & Tufted Upholstery',
     duration: '16 Days',
     image: '/images/projects/vintage-car-sofa-black.jpg',
     gallery: [
@@ -666,11 +666,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/vintage-car-sofa-frame.jpg',
     ],
     description:
-      'Custom automotive-inspired steel lounge sofa with working headlights, chrome bumper trim, and black leather seating.',
+      'Hospitality statement seating crafted from formed mild-steel bodywork with integrated headlights, chrome trim, and bespoke leather cushioning.',
   },
   {
     id: 'proj-5',
-    title: 'Multi-Story Residential Rooftop Frame & Shed',
+    title: 'Four-Story Residential Rooftop Frame',
     category: 'Steel Trusses & Canopies',
     location: 'Pokhara-17',
     material: 'Heavy SHS Columns & Pitched Roof Truss',
@@ -682,11 +682,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/corrugated-roof-sheet-truss.jpg',
     ],
     description:
-      'Elevated steel terrace shed and protective roof structure built atop a 4-story residential home.',
+      'Elevated structural terrace framing and pitched weatherproof roofing installed atop a four-story residential building.',
   },
   {
     id: 'proj-6',
-    title: 'Outdoor Steel Spiral Staircase',
+    title: 'Exterior Steel Spiral Staircase',
     category: 'Staircases, Grills & Welding',
     location: 'Pokhara',
     material: 'Rolled MS Stringer & Anti-Slip Treads',
@@ -694,11 +694,11 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/projects/outdoor-spiral-staircase.jpg',
     gallery: ['/images/projects/outdoor-spiral-staircase.jpg'],
     description:
-      'Space-saving exterior spiral staircase fabricated and anchored for direct rooftop access.',
+      'Compact architectural spiral staircase with continuous rolled steel stringers and slip-resistant treads for exterior rooftop access.',
   },
   {
     id: 'proj-7',
-    title: 'Porch Canopy & Custom Compound Gate',
+    title: 'Driveway Canopy & Custom Entry Gate',
     category: 'Gates & Fencing',
     location: 'Pokhara',
     material: 'MS Frame & Translucent Polycarbonate',
@@ -706,14 +706,14 @@ export const PROJECTS: ProjectItem[] = [
     image: '/images/projects/porch-canopy-blue-gate.jpg',
     gallery: ['/images/projects/porch-canopy-blue-gate.jpg'],
     description:
-      'Weather-shielded driveway porch canopy paired with a custom-fabricated compound gate and perimeter grill.',
+      'Weather-shielded steel portico with polycarbonate glazing paired with a custom-fabricated residential entry gate and perimeter grill.',
   },
   {
     id: 'proj-8',
-    title: 'Live-Edge Wood & Forged Steel Table Bases',
+    title: 'Architectural Steel & Timber Table Frames',
     category: 'Custom Metal Furniture',
     location: 'Pokhara',
-    material: 'Heavy MS Box Section & Matte Black Coat',
+    material: 'Heavy MS Box Section & Matte Black Finish',
     duration: '5 Days',
     image: '/images/projects/live-edge-table-steel-legs.jpg',
     gallery: [
@@ -721,14 +721,14 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/steel-stone-cafe-table.jpg',
     ],
     description:
-      'Custom geometric steel table legs and cafe dining frames engineered to support heavy solid-wood slabs.',
+      'Precision-welded geometric steel bases and cafe table frames engineered to support heavy solid-wood and stone tabletops.',
   },
   {
     id: 'proj-9',
-    title: 'Heavy-Duty Steel Bench & Lounge Frames',
+    title: 'Heavy-Gauge Steel Seating Frames',
     category: 'Custom Metal Furniture',
-    location: 'Pardi Workshop, Pokhara-17',
-    material: 'MS Square Tube & Gloss Black Finish',
+    location: 'Pardi-17, Pokhara',
+    material: 'MS Square Tube & Gloss Black Enamel',
     duration: '6 Days',
     image: '/images/projects/steel-bench-gloss-black.jpg',
     gallery: [
@@ -737,11 +737,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/steel-chair-welding-shop.jpg',
     ],
     description:
-      'Welded heavy-gauge steel sofa and armchair frames finished in glossy black protective enamel.',
+      'Commercial-grade welded steel bench and lounge frames treated with anti-corrosion primer and high-gloss protective enamel.',
   },
   {
     id: 'proj-10',
-    title: 'Collapsible Accordion Security Gate',
+    title: 'Commercial Collapsible Security Gate',
     category: 'Gates & Fencing',
     location: 'Pokhara',
     material: 'MS Channel & Heavy Riveted Lattice',
@@ -752,13 +752,13 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/shop-counter-security-grill.jpg',
     ],
     description:
-      'Heavy-duty folding collapsible steel gate and shop-front security grill built for commercial storefronts.',
+      'Heavy-duty folding accordion steel shutter and storefront security grill engineered for smooth operation and high perimeter security.',
   },
   {
     id: 'proj-11',
-    title: 'Structural I-Beam Welding & Truss Assembly',
+    title: 'Structural I-Beam & Baseplate Fabrication',
     category: 'Staircases, Grills & Welding',
-    location: 'Pardi Workshop, Pokhara-17',
+    location: 'Pardi-17, Pokhara',
     material: 'IS 2062 I-Beams & Heavy Baseplates',
     duration: '5 Days',
     image: '/images/projects/structural-ibeam-weld.jpg',
@@ -768,11 +768,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/workshop-steel-stock.jpg',
     ],
     description:
-      'Full-penetration structural steel I-beam and baseplate welding for commercial columns and long-span trusses.',
+      'Full-penetration structural steel I-beam and anchor baseplate welding for commercial columns and long-span roof trusses.',
   },
   {
     id: 'proj-12',
-    title: 'Expanded Metal Utility Cages & Exhaust Stacks',
+    title: 'Industrial Mesh Enclosures & Exhaust Flues',
     category: 'Staircases, Grills & Welding',
     location: 'Pokhara',
     material: 'Expanded Mesh, MS Angle & Steel Flue',
@@ -783,7 +783,7 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/rooftop-exhaust-chimneys.jpg',
     ],
     description:
-      'Custom expanded-metal lockable storage racks and tall rooftop kitchen/industrial exhaust chimneys.',
+      'Custom lockable expanded-metal utility cages and high-rise commercial kitchen exhaust chimneys fabricated to site specs.',
   },
 ];
 
