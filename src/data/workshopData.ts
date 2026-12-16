@@ -39,6 +39,7 @@ export interface TestimonialItem {
   name: string;
   role: string;
   project: string;
+  image: string;
   quote: string;
   rating: number;
 }
@@ -858,6 +859,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Ramesh Thapa',
     role: 'Homeowner, Lakeside',
     project: 'Custom Maharaja Gate',
+    image: '/images/royal-maharaja-gate-pokhara.jpg',
     quote:
       'We needed a custom Maharaja Gate for our new home in Lakeside. Kaski Gurung Metal Works delivered a masterpiece—the detailing is incredible, and the structure feels rock solid. Truly the best metal workshop in Pokhara.',
     rating: 5,
@@ -867,6 +869,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Bimal Gurung',
     role: 'Local Resident, Pardi',
     project: 'Compound Gate Repair',
+    image: '/images/projects/porch-canopy-blue-gate.jpg',
     quote:
       'Our old compound gate hinge broke suddenly. Their team came quickly and fixed it using advanced welding on the same day. The repair is practically invisible and stronger than before.',
     rating: 5,
@@ -876,6 +879,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Sanjay Poudel',
     role: 'Contractor, Pokhara Industrial Area',
     project: 'Commercial Steel Trusses & Railings',
+    image: '/images/projects/rooftop-terrace-canopy-finished.jpg',
     quote:
       'As a contractor, I rely on timely and reliable steel fabrication. Kaski Gurung always meets deadlines with clean structural trusses and railings. Their local expertise is unmatched.',
     rating: 5,
@@ -885,6 +889,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     name: 'Mrs. Shrestha',
     role: 'Business Owner, New Road',
     project: 'Custom Aluminum & Steel Partitions',
+    image: '/images/projects/shop-counter-security-grill.jpg',
     quote:
       'They built custom aluminum and steel partitions and door frames for our New Road showroom. The installation was super clean, fast, and priced fairly.',
     rating: 5,
