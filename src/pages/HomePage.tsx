@@ -1078,7 +1078,7 @@ export function HomePage() {
 
           {/* Asymmetric Bento Grid + Hover Gallery */}
           <div className="mt-10 grid gap-5 lg:grid-cols-12">
-            {[PROJECTS[0], PROJECTS[1], PROJECTS[2], PROJECTS[4], PROJECTS[5]].map(
+            {PROJECTS.slice(0, 5).map(
               (p, idx) => (
                 <BentoProjectCard
                   key={p.id}
