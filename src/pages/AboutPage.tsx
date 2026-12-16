@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Shield, Users, Wrench } from 'lucide-react';
+import { Shield, Users, Wrench } from 'lucide-react';
 import { COMPANY_INFO, MACHINERY } from '../data/workshopData';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { QuoteCtaBand } from '../components/QuoteCtaBand';
@@ -159,35 +159,89 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-[#14161A]/14 bg-[#ECEDE8] py-20 text-[#14161A]">
+      <section
+        className="relative border-t border-[#F8F8F5]/14 bg-[#0B0D10] py-20 text-[#F8F8F5]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 50% 0%, rgba(255,176,0,0.06), transparent 60%), linear-gradient(to right, rgba(248,248,245,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,248,245,0.03) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 32px 32px, 32px 32px',
+        }}
+      >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <div className="mb-10 flex flex-col justify-between gap-4 border-b border-[#F8F8F5]/12 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#FFB000]">
+                <span className="mw-lamp" />
+                <span>Workshop Guarantees</span>
+              </div>
+              <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+                Built to structural standards.
+              </h2>
+            </div>
+            <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#F8F8F5]/45">
+              Pardi-17 · Pokhara Engineering Protocol
+            </span>
+          </div>
+
           <div className="grid gap-6 md:grid-cols-3">
             {[
               {
+                code: '01 / MATERIAL',
                 icon: Shield,
-                title: 'Strong Certified Steel',
-                desc: 'We use thick steel pipes and beams—never thin substitutes.',
+                title: 'Certified Heavy-Gauge Steel',
+                desc: 'We fabricate exclusively with IS 2062 mild steel, heavy-wall RHS pipes, and structural I-beams—never thin substitutes.',
+                tags: ['IS 2062 Steel', '14G–16G Wall', 'Load Tested'],
               },
               {
+                code: '02 / JOINERY',
                 icon: Wrench,
-                title: 'All Metals Welded',
-                desc: 'Mild steel, galvanized iron, wrought iron, stainless 304, copper, and brass.',
+                title: 'All-Alloy Precision Welding',
+                desc: 'Full-penetration TIG, MIG, and arc welding across mild steel, galvanized iron, wrought iron, SS 304, copper, and brass.',
+                tags: ['TIG & MIG', 'SS 304', 'Ground Flush'],
               },
               {
+                code: '03 / DELIVERY',
                 icon: Users,
-                title: 'Free Site Measurement',
-                desc: 'We measure your site in Pokhara, build in our shop, and install cleanly.',
+                title: 'Laser Site Measurement',
+                desc: 'Complimentary on-site laser survey across Pokhara, in-house jigged fabrication, and clean anchor-bolted installation.',
+                tags: ['Free Survey', '200°C Finish', 'Clean Install'],
               },
             ].map((item, idx) => (
               <Reveal key={item.title} delay={idx * 70}>
-                <div className="mw-card-hover h-full rounded-[5px] border border-[#14161A]/14 bg-[#F8F8F5] p-6">
-                  <item.icon className="h-6 w-6 text-[#B86A00]" aria-hidden="true" />
-                  <h3 className="mt-4 font-display text-xl font-semibold">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#14161A]/75">
-                    {item.desc}
-                  </p>
+                <div className="mw-card-hover mw-spotlight group relative flex h-full flex-col justify-between overflow-hidden rounded-[8px] border border-white/14 bg-gradient-to-b from-[#171A20] to-[#111318] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.1)]">
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent transition-all duration-300 group-hover:via-[#FFB000]"
+                    aria-hidden="true"
+                  />
+
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-[#FFB000]/30 bg-[#FFB000]/10 text-[#FFB000] shadow-[0_0_20px_rgba(255,176,0,0.12)]">
+                        <item.icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#FFB000]/85">
+                        {item.code}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 font-display text-xl font-semibold text-[#F8F8F5] group-hover:text-[#FFB000] transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#F8F8F5]/65">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-1.5 border-t border-white/10 pt-4">
+                    {item.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[3px] border border-white/10 bg-[#0B0D10] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#F8F8F5]/70"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -209,7 +263,6 @@ export function AboutPage() {
               className="mt-6 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#FFB000] hover:text-white"
             >
               <span>Visit our workshop</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </Reveal>
           <Reveal delay={100} className="lg:col-span-7">

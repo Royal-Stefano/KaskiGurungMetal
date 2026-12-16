@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-mw-night: #14161A;
   --color-mw-cloud: #F8F8F5;
@@ -38,6 +38,7 @@
     overflow-x: clip;
     cursor: default;
     caret-color: transparent;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -62,15 +63,25 @@
   h1,
   h2,
   h3,
-  h4,
-  .font-display {
+  h4 {
     font-family: var(--font-display);
     font-weight: 600;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   .font-mono {
     font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "zero" 1;
   }
 
   :focus-visible {

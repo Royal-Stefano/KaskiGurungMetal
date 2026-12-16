@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
+  ChevronDown,
   Compass,
   Copy,
   Layers,
@@ -173,6 +174,25 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   const [unit, setUnit] = useState<'ft' | 'mm'>('ft');
   const [isGateOpen, setIsGateOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'style' | 'opening' | 'finish' | null>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
+        setOpenMenu(null);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenMenu(null);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, []);
 
   const selectedStyle = useMemo(
     () => STYLES.find((s) => s.id === styleId) ?? STYLES[0],
@@ -236,54 +256,65 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
   const leftLeafStyle =
     isGateOpen && openingId === 'swing'
       ? {
-          transform: 'perspective(900px) rotateY(-46deg)',
-          transformOrigin: '64px 124px',
+          transform: 'scaleX(0.32) skewY(-8deg)',
+          transformOrigin: '0% 50%',
+          transformBox: 'fill-box' as const,
           transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
         }
       : isGateOpen && openingId !== 'swing'
         ? {
-            transform: 'translateX(145px)',
+            transform: 'translateX(-148px)',
+            transformBox: 'fill-box' as const,
             transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
           }
         : {
             transform: 'none',
-            transformOrigin: '64px 124px',
+            transformOrigin: '0% 50%',
+            transformBox: 'fill-box' as const,
             transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
           };
 
   const rightLeafStyle =
     isGateOpen && openingId === 'swing'
       ? {
-          transform: 'perspective(900px) rotateY(46deg)',
-          transformOrigin: '416px 124px',
+          transform: 'scaleX(0.32) skewY(8deg)',
+          transformOrigin: '100% 50%',
+          transformBox: 'fill-box' as const,
           transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
         }
       : isGateOpen && openingId !== 'swing'
         ? {
-            transform: 'translateX(145px)',
+            transform: 'translateX(148px)',
+            transformBox: 'fill-box' as const,
             transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
           }
         : {
             transform: 'none',
-            transformOrigin: '416px 124px',
+            transformOrigin: '100% 50%',
+            transformBox: 'fill-box' as const,
             transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
           };
 
   return (
     <div
       id="configurator"
-      className="overflow-hidden rounded-[6px] border border-[#F8F8F5]/16 bg-[#14161A] text-[#F8F8F5] shadow-[0_30px_90px_rgba(0,0,0,0.65)]"
+      className="relative overflow-hidden rounded-[10px] border border-white/15 bg-[#0D0F13]/95 text-[#F8F8F5] shadow-[0_36px_100px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl"
     >
+      {/* Top Specular Glass Reflection */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+        aria-hidden="true"
+      />
       <div className="grid lg:grid-cols-12">
         {/* Left: High-Precision CAD Elevation Stage */}
         <div
           className={`relative flex flex-col justify-between p-5 transition-colors duration-500 sm:p-7 lg:col-span-7 ${
-            lighting === 'day' ? 'bg-[#1D232E]' : 'bg-[#0B0D10]'
+            lighting === 'day' ? 'bg-[#1D2430]' : 'bg-[#090B0E]'
           }`}
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(248,248,245,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,248,245,0.04) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
+              'radial-gradient(circle at 50% 45%, rgba(255,176,0,0.07), transparent 65%), linear-gradient(to right, rgba(248,248,245,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(248,248,245,0.04) 1px, transparent 1px)',
+            backgroundSize: '100% 100%, 28px 28px, 28px 28px',
           }}
         >
           {/* Single-Row CAD Header */}
@@ -384,6 +415,9 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   <stop offset="0%" stopColor="rgba(255,176,0,0.32)" />
                   <stop offset="100%" stopColor="rgba(255,176,0,0)" />
                 </linearGradient>
+                <clipPath id="gateBayClip">
+                  <rect x="60" y="16" width="360" height="192" />
+                </clipPath>
               </defs>
 
               {/* Ambient Ground Glow & Architectural Pillar Light Cones */}
@@ -536,7 +570,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   />
                 </g>
               ) : (
-                <g>
+                <g clipPath={openingId !== 'swing' ? 'url(#gateBayClip)' : undefined}>
                   {/* LEFT GATE LEAF */}
                   <g style={leftLeafStyle}>
                     <rect
@@ -857,8 +891,8 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             </svg>
           </div>
 
-          {/* Floating Viewport HUD Dock */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#F8F8F5]/12 bg-[#14161A]/90 px-3 py-2 backdrop-blur-md">
+          {/* Floating Glossy Viewport HUD Dock */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-[6px] border border-white/12 bg-white/[0.04] px-3 py-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-xl">
             <div className="flex items-center gap-2">
               {styleId !== 'ss-balustrade' && (
                 <button
@@ -957,110 +991,272 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
         </div>
 
         {/* Right: Industrial Control Panel */}
-        <div className="flex flex-col justify-between border-t border-[#F8F8F5]/12 bg-[#14161A] p-5 sm:p-7 lg:col-span-5 lg:border-l lg:border-t-0">
+        <div
+          ref={panelRef}
+          className="relative flex flex-col justify-between border-t border-[#F8F8F5]/12 bg-gradient-to-b from-[#171A20] to-[#121418] p-5 sm:p-7 lg:col-span-5 lg:border-l lg:border-t-0"
+        >
           <div className="space-y-4">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FFB000]">
-                Configure Your Build
+            <div className="flex items-end justify-between border-b border-[#F8F8F5]/10 pb-3">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FFB000]">
+                  Configure Your Build
+                </span>
+                <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#F8F8F5]">
+                  Blueprint Studio
+                </h2>
+              </div>
+              <span className="rounded-[3px] border border-[#F8F8F5]/12 bg-[#0C0E11] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#F8F8F5]/55">
+                {areaSqFt} SQ.FT
               </span>
-              <h2 className="mt-0.5 font-display text-2xl font-semibold text-[#F8F8F5]">
-                Blueprint Studio
-              </h2>
             </div>
 
-            <div>
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/65">
+            {/* 01 Architectural Style Custom Dropdown */}
+            <div className="relative">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/50">
                 01 Architectural Style
               </span>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {STYLES.map((s) => {
-                  const active = styleId === s.id;
-                  return (
-                    <button
-                      key={s.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => {
-                        setStyleId(s.id);
-                        if (s.id === 'ss-balustrade') setIsGateOpen(false);
-                      }}
-                      className={`rounded-[4px] border p-2.5 text-left transition-all ${
-                        active
-                          ? 'border-[#FFB000] bg-[#FFB000]/10 text-[#F8F8F5]'
-                          : 'border-[#F8F8F5]/14 bg-[#101215] text-[#F8F8F5]/75 hover:border-[#F8F8F5]/35'
-                      }`}
-                    >
-                      <div className="font-display text-xs font-semibold leading-snug">
-                        {s.name}
-                      </div>
-                      <div className="mt-1 font-mono text-[10px] text-[#FFB000]">
-                        NPR {s.ratePerSqFt}/sq.ft
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <button
+                type="button"
+                aria-expanded={openMenu === 'style'}
+                onClick={() =>
+                  setOpenMenu((prev) => (prev === 'style' ? null : 'style'))
+                }
+                className={`mt-1.5 flex w-full items-center justify-between gap-3 rounded-[5px] border bg-[#0C0E11] px-3.5 py-2.5 text-left transition-all focus:outline-none ${
+                  openMenu === 'style'
+                    ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                    : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="truncate font-display text-sm font-semibold text-[#F8F8F5]">
+                    {selectedStyle.name}
+                  </div>
+                  <div className="mt-0.5 truncate font-mono text-[10px] text-[#F8F8F5]/50">
+                    {selectedStyle.gauge}
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2.5">
+                  <span className="rounded-[3px] border border-[#FFB000]/30 bg-[#FFB000]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#FFB000]">
+                    NPR {selectedStyle.ratePerSqFt}/ft²
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-[#FFB000] transition-transform duration-200 ${
+                      openMenu === 'style' ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+              </button>
+
+              {openMenu === 'style' && (
+                <div
+                  role="listbox"
+                  className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                >
+                  {STYLES.map((s) => {
+                    const active = styleId === s.id;
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => {
+                          setStyleId(s.id);
+                          if (s.id === 'ss-balustrade') setIsGateOpen(false);
+                          setOpenMenu(null);
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-[4px] px-3 py-2 text-left transition-colors ${
+                          active
+                            ? 'bg-[#FFB000]/14 text-[#F8F8F5]'
+                            : 'text-[#F8F8F5]/75 hover:bg-[#F8F8F5]/6 hover:text-white'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 font-display text-xs font-semibold">
+                            {active && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#FFB000]" />
+                            )}
+                            <span className="truncate">{s.name}</span>
+                          </div>
+                          <div className="mt-0.5 font-mono text-[10px] text-[#F8F8F5]/45">
+                            {s.gauge} · {s.leadTime}
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono text-[11px] font-semibold text-[#FFB000]">
+                          NPR {s.ratePerSqFt}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-            <div>
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/65">
-                02 Opening System
-              </span>
-              <div className="mt-1.5 grid grid-cols-3 gap-2">
-                {OPENINGS.map((op) => (
-                  <button
-                    key={op.id}
-                    type="button"
-                    aria-pressed={openingId === op.id}
-                    onClick={() => setOpeningId(op.id)}
-                    className={`rounded-[3px] border px-2 py-2 font-mono text-[11px] font-semibold transition-colors ${
-                      openingId === op.id
-                        ? 'border-[#FFB000] bg-[#FFB000] text-[#14161A]'
-                        : 'border-[#F8F8F5]/16 bg-[#101215] text-[#F8F8F5]/75 hover:border-[#F8F8F5]/45'
+            {/* 02 Opening System + 03 Surface Finish Custom Dropdowns */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="relative">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/50">
+                  02 Opening System
+                </span>
+                <button
+                  type="button"
+                  aria-expanded={openMenu === 'opening'}
+                  onClick={() =>
+                    setOpenMenu((prev) =>
+                      prev === 'opening' ? null : 'opening'
+                    )
+                  }
+                  className={`mt-1.5 flex w-full items-center justify-between gap-2 rounded-[5px] border bg-[#0C0E11] px-3 py-2.5 text-left transition-all focus:outline-none ${
+                    openMenu === 'opening'
+                      ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                      : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="truncate font-display text-xs font-semibold text-[#F8F8F5]">
+                      {selectedOpening.label}
+                    </div>
+                    <div className="mt-0.5 font-mono text-[10px] text-[#FFB000]">
+                      {selectedOpening.addCost > 0
+                        ? `+ ${formatNpr(selectedOpening.addCost)}`
+                        : 'Standard Hardware'}
+                    </div>
+                  </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#FFB000] transition-transform duration-200 ${
+                      openMenu === 'opening' ? 'rotate-180' : ''
                     }`}
-                  >
-                    {op.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+                    aria-hidden="true"
+                  />
+                </button>
 
-            <div>
-              <span className="block font-mono text-[11px] uppercase tracking-wider text-[#F8F8F5]/65">
-                03 Finish:{' '}
-                <strong className="text-[#FFB000]">{selectedFinish.name}</strong>
-              </span>
-              <div className="mt-2 grid grid-cols-4 gap-2">
-                {FINISHES.map((fin) => (
-                  <button
-                    key={fin.id}
-                    type="button"
-                    aria-label={fin.name}
-                    aria-pressed={finishId === fin.id}
-                    onClick={() => setFinishId(fin.id)}
-                    className={`flex items-center gap-2 rounded-[4px] border px-2 py-1.5 font-mono text-[10px] transition-all ${
-                      finishId === fin.id
-                        ? 'border-[#FFB000] bg-[#FFB000]/10 text-[#FFB000]'
-                        : 'border-[#F8F8F5]/16 bg-[#101215] text-[#F8F8F5]/65 hover:border-[#F8F8F5]/40'
-                    }`}
+                {openMenu === 'opening' && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
                   >
+                    {OPENINGS.map((op) => {
+                      const active = openingId === op.id;
+                      return (
+                        <button
+                          key={op.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            setOpeningId(op.id);
+                            setOpenMenu(null);
+                          }}
+                          className={`flex w-full items-center justify-between gap-2 rounded-[4px] px-2.5 py-2 text-left transition-colors ${
+                            active
+                              ? 'bg-[#FFB000]/14 text-[#F8F8F5]'
+                              : 'text-[#F8F8F5]/75 hover:bg-[#F8F8F5]/6 hover:text-white'
+                          }`}
+                        >
+                          <span className="font-display text-xs font-semibold">
+                            {op.label}
+                          </span>
+                          <span className="font-mono text-[10px] text-[#FFB000]">
+                            {op.addCost > 0
+                              ? `+${(op.addCost / 1000).toFixed(1)}k`
+                              : 'Included'}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="relative">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#F8F8F5]/50">
+                  03 Surface Finish
+                </span>
+                <button
+                  type="button"
+                  aria-expanded={openMenu === 'finish'}
+                  onClick={() =>
+                    setOpenMenu((prev) => (prev === 'finish' ? null : 'finish'))
+                  }
+                  className={`mt-1.5 flex w-full items-center justify-between gap-2 rounded-[5px] border bg-[#0C0E11] px-3 py-2.5 text-left transition-all focus:outline-none ${
+                    openMenu === 'finish'
+                      ? 'border-[#FFB000] shadow-[0_0_18px_rgba(255,176,0,0.14)]'
+                      : 'border-[#F8F8F5]/16 hover:border-[#F8F8F5]/35'
+                  }`}
+                >
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <span
-                      className="h-3.5 w-3.5 shrink-0 rounded-[2px] border border-white/20"
-                      style={{ backgroundColor: fin.hex }}
+                      className="h-5 w-5 shrink-0 rounded-[3px] border border-white/25 shadow-inner"
+                      style={{ backgroundColor: selectedFinish.hex }}
                     />
-                    <span className="truncate">{fin.short}</span>
-                  </button>
-                ))}
+                    <div className="min-w-0">
+                      <div className="truncate font-display text-xs font-semibold text-[#F8F8F5]">
+                        {selectedFinish.name}
+                      </div>
+                      <div className="mt-0.5 font-mono text-[10px] text-[#FFB000]">
+                        {selectedFinish.short} COATING
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#FFB000] transition-transform duration-200 ${
+                      openMenu === 'finish' ? 'rotate-180' : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {openMenu === 'finish' && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 right-0 z-30 mt-1.5 overflow-hidden rounded-[5px] border border-[#FFB000]/35 bg-[#0D0F13]/95 p-1 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+                  >
+                    {FINISHES.map((fin) => {
+                      const active = finishId === fin.id;
+                      return (
+                        <button
+                          key={fin.id}
+                          type="button"
+                          role="option"
+                          aria-selected={active}
+                          onClick={() => {
+                            setFinishId(fin.id);
+                            setOpenMenu(null);
+                          }}
+                          className={`flex w-full items-center justify-between gap-2 rounded-[4px] px-2.5 py-2 text-left transition-colors ${
+                            active
+                              ? 'bg-[#FFB000]/14 text-[#F8F8F5]'
+                              : 'text-[#F8F8F5]/75 hover:bg-[#F8F8F5]/6 hover:text-white'
+                          }`}
+                        >
+                          <div className="flex min-w-0 items-center gap-2">
+                            <span
+                              className="h-3.5 w-3.5 shrink-0 rounded-[2px] border border-white/25"
+                              style={{ backgroundColor: fin.hex }}
+                            />
+                            <span className="truncate font-display text-xs font-semibold">
+                              {fin.name}
+                            </span>
+                          </div>
+                          <span className="shrink-0 font-mono text-[10px] text-[#FFB000]">
+                            {fin.short}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 pt-1">
+            <div className="grid grid-cols-2 gap-4 rounded-[5px] border border-[#F8F8F5]/10 bg-[#0C0E11]/70 p-3.5">
               <div>
-                <div className="flex justify-between font-mono text-xs text-[#F8F8F5]/75">
+                <div className="flex justify-between font-mono text-[11px] text-[#F8F8F5]/75">
                   <label htmlFor="cfg-width">Width</label>
-                  <span className="text-[#FFB000]">
+                  <span className="font-semibold text-[#FFB000]">
                     {widthFt} ft{' '}
-                    <span className="text-[#F8F8F5]/45">
+                    <span className="font-normal text-[#F8F8F5]/45">
                       ({(widthFt * 0.3048).toFixed(1)}m)
                     </span>
                   </span>
@@ -1072,15 +1268,18 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   max={24}
                   value={widthFt}
                   onChange={(e) => setWidthFt(Number(e.target.value))}
-                  className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#242830] accent-[#FFB000] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[2px] [&::-webkit-slider-thumb]:bg-[#FFB000]"
+                  style={{
+                    background: `linear-gradient(to right, #FFB000 ${((widthFt - 6) / 18) * 100}%, #242830 ${((widthFt - 6) / 18) * 100}%)`,
+                  }}
+                  className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[#FFB000] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[2px] [&::-webkit-slider-thumb]:bg-[#FFB000] [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(255,176,0,0.6)]"
                 />
               </div>
               <div>
-                <div className="flex justify-between font-mono text-xs text-[#F8F8F5]/75">
+                <div className="flex justify-between font-mono text-[11px] text-[#F8F8F5]/75">
                   <label htmlFor="cfg-height">Height</label>
-                  <span className="text-[#FFB000]">
+                  <span className="font-semibold text-[#FFB000]">
                     {heightFt} ft{' '}
-                    <span className="text-[#F8F8F5]/45">
+                    <span className="font-normal text-[#F8F8F5]/45">
                       ({(heightFt * 0.3048).toFixed(1)}m)
                     </span>
                   </span>
@@ -1092,13 +1291,16 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
                   max={10}
                   value={heightFt}
                   onChange={(e) => setHeightFt(Number(e.target.value))}
-                  className="mt-2 h-1.5 w-full cursor-pointer appearance-none rounded-full bg-[#242830] accent-[#FFB000] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[2px] [&::-webkit-slider-thumb]:bg-[#FFB000]"
+                  style={{
+                    background: `linear-gradient(to right, #FFB000 ${((heightFt - 3) / 7) * 100}%, #242830 ${((heightFt - 3) / 7) * 100}%)`,
+                  }}
+                  className="mt-2.5 h-1.5 w-full cursor-pointer appearance-none rounded-full accent-[#FFB000] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-[2px] [&::-webkit-slider-thumb]:bg-[#FFB000] [&::-webkit-slider-thumb]:shadow-[0_0_8px_rgba(255,176,0,0.6)]"
                 />
               </div>
             </div>
           </div>
 
-          <div className="mt-5 border-t border-[#F8F8F5]/12 pt-4">
+          <div className="mt-5 rounded-[7px] border border-white/12 bg-white/[0.03] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
             <div className="mb-2.5 space-y-1 font-mono text-[11px] text-[#F8F8F5]/55">
               <div className="flex justify-between">
                 <span>Fabrication &amp; Finish ({areaSqFt} sq.ft)</span>
@@ -1114,11 +1316,11 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
               )}
             </div>
 
-            <div className="flex items-baseline justify-between border-t border-[#F8F8F5]/10 pt-2.5">
+            <div className="flex items-baseline justify-between border-t border-white/10 pt-2.5">
               <span className="font-mono text-xs uppercase tracking-wider text-[#F8F8F5]/55">
                 Estimated Price
               </span>
-              <span className="font-display text-xl font-semibold text-[#FFB000]">
+              <span className="font-display text-xl font-semibold text-[#FFB000] drop-shadow-[0_0_12px_rgba(255,176,0,0.25)]">
                 {formatNpr(minNpr)} – {formatNpr(maxNpr)}
               </span>
             </div>
@@ -1133,7 +1335,7 @@ export function GateConfigurator({ onRequestQuote }: GateConfiguratorProps) {
             <button
               type="button"
               onClick={handleSend}
-              className="mw-plate-btn group mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-[5px] bg-[#F8F8F5] px-5 py-2.5 text-sm font-semibold text-[#14161A]"
+              className="mw-plate-btn group mt-3.5 inline-flex w-full items-center justify-center gap-2 rounded-[6px] bg-gradient-to-b from-white to-[#E6E6E0] px-5 py-2.5 text-sm font-semibold text-[#14161A] shadow-[0_10px_28px_rgba(255,176,0,0.16),inset_0_1px_0_rgba(255,255,255,0.95)]"
             >
               <Layers className="h-4 w-4" aria-hidden="true" />
               <span>Send Blueprint for Quote</span>
